@@ -2,7 +2,7 @@ import {
     AngleType,
     AttributesPrices,
     AttrItemType, BoxMaterialColorType, ClosetAccessoriesTypes,
-    CustomPartMaterialsArraySizeLimitsType, CustomPartType, CustomTypes,
+    CustomPartType, CustomTypes,
     DoorColorType, FinishSidesTypes, GlassAndMirrorTypes, GlassNamesTypes, hingeTypes, JeweleryInsertsType,
     materialDataType, MaybeEmpty,
     MaybeNull,

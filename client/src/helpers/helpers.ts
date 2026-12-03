@@ -640,40 +640,50 @@ export const getCartAPIAfterMaterialsChange = (cart: CartItemFrontType[], materi
         const product_or_custom = getProductById(product_id, product_type === 'standard');
         if (!product_or_custom) return cartAPI;
         return isCustomPart(product_or_custom)
-            ? getCustomPartCartAPIAfterMaterialsChange(cartAPI, materials)
+            ? getCustomPartCartAPIAfterMaterialsChange(cartAPI, materials, product_or_custom)
             : cartAPI;
     });
 }
 
-const getCustomPartCartAPIAfterMaterialsChange = (cartAPI: CartAPI, materials: RoomMaterialsFormType): CartAPI => {
-    if (getIsRTAorSystemCloset(materials.category)) {
-        if (cartAPI.custom?.material && materials.box_material && materials.box_material !== cartAPI.custom.material) {
-            const newMaterial = setCustomPartMaterial(materials.box_material);
-            return {...cartAPI, custom: {...cartAPI.custom, material: newMaterial}}
-        }
+const getCustomPartCartAPIAfterMaterialsChange = (cartAPI: CartAPI, materials: RoomMaterialsFormType, custom: CustomPartType): CartAPI => {
+    const newInitialMaterial = getInitialMaterialArrayData(custom, materials);
+    if (cartAPI.custom?.material && newInitialMaterial?.name && newInitialMaterial.name !== cartAPI.custom.material) {
+        return {...cartAPI, custom: {...cartAPI.custom, material: newInitialMaterial.name}}
     }
+    // if (getIsRTAorSystemCloset(category)) {
+    //     if (cartAPI.custom?.material && box_material && box_material !== cartAPI.custom.material) {
+    //         const newMaterial = setCustomPartMaterial(box_material);
+    //         return {...cartAPI, custom: {...cartAPI.custom, material: newMaterial}}
+    //     }
+    // } else {
+    //     ///////
+    //     if (cartAPI.custom?.material && door_finish_material && door_finish_material !== cartAPI.custom.material) {
+    //         const newMaterial = setCustomPartMaterial(door_finish_material);
+    //         return {...cartAPI, custom: {...cartAPI.custom, material: newMaterial}}
+    //     }
+    // }
     return cartAPI
 }
 
-const setCustomPartMaterial = (box_material: BoxMaterialType): CustomPartMaterialsArraySizeLimitsType => {
-    switch (box_material) {
-        case "Milino":
-        case "Syncron":
-        case "Luxe":
-        case "Ultrapan PET":
-        case "Zenit":
-        case "Ultrapan Acrylic":
-        case "OneSkin":
-        case "Wood Veneer":
-        case "Finsa":
-        case "Egger":
-        case "Cleaf":
-        case "StyleLite":
-            return box_material
-        default:
-            return "Milino"
-    }
-}
+// const setCustomPartMaterial = (old_material: BoxMaterialType|FinishTypes): CustomPartMaterialsArraySizeLimitsType => {
+//     switch (old_material) {
+//         case "Milino":
+//         case "Syncron":
+//         case "Luxe":
+//         case "Ultrapan PET":
+//         case "Zenit":
+//         case "Ultrapan Acrylic":
+//         case "OneSkin":
+//         case "Wood Veneer":
+//         case "Finsa":
+//         case "Egger":
+//         case "Cleaf":
+//         case "StyleLite":
+//             return old_material
+//         default:
+//             return "Milino"
+//     }
+// }
 
 export const addProductToCart = (product: ProductType, values: ProductFormType, room_id: string, productEditId: MaybeUndefined<string>): CartAPI => {
     const {id, product_type} = product
