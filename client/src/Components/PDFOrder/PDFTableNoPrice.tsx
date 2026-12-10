@@ -4,8 +4,13 @@ import {Image, Text, View} from "@react-pdf/renderer";
 import {getProductById} from "../../helpers/helpers";
 import CartItemOptions from "./CartItemOptions";
 import {CartItemFrontType} from "../../helpers/cartTypes";
+import {RoomMaterialsFormType} from "../../helpers/roomTypes";
 
-const PdfTableNoPrice:FC<{cart: CartItemFrontType[], children?: ReactNode}> = ({cart}) => {
+const PdfTableNoPrice: FC<{
+    cart: CartItemFrontType[],
+    materials: RoomMaterialsFormType,
+    children?: ReactNode
+}> = ({cart, materials}) => {
     return (
         <View style={s.table}>
             <View style={s.cartItem}>
@@ -31,7 +36,7 @@ const PdfTableNoPrice:FC<{cart: CartItemFrontType[], children?: ReactNode}> = ({
                             <Text style={s.itemName}>
                                 <Text>{name}</Text> {anyNotStandard && <Text style={s.non}>Custom</Text>}
                             </Text>
-                            <CartItemOptions item={el}/>
+                            <CartItemOptions item={el} materials={materials} productAPI={product}/>
                             {el.note ? <Text style={s.note}>*{el.note}</Text> : null}
                         </View>
                         <View style={s.itemPrice}></View>

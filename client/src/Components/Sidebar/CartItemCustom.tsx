@@ -16,7 +16,6 @@ import CartItemPanelAccessories from "./CartItemPanelAccessories";
 import CartItemLED from "./CartItemLED";
 import CartItemShelves from "./CartItemShelves";
 import CartItemDoublePanel from "./CartItemDoublePanel";
-import {CustomPartDoublePanel, getValueByKey} from "../../helpers/Enums";
 
 const CartItemCustom: FC<{ product: CartItemFrontType }> = ({product}) => {
     const {subcategory, product_id, custom, width, led, glass} = product;

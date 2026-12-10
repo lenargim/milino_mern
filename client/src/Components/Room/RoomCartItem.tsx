@@ -12,10 +12,11 @@ import CartItemOptions from "../Sidebar/CartItemOptions";
 import {CartItemFrontType} from "../../helpers/cartTypes";
 import {removeFromCart, RoomsState, updateCartAmount} from "../../store/reducers/roomSlice";
 import Loading from "../../common/Loading";
-import {NavLink, useParams} from "react-router-dom";
+import {NavLink} from "react-router-dom";
 import {useEditor} from "../../helpers/EditorContext";
 import {UserTypesType} from "../../api/apiTypes";
 import {MaybeUndefined} from "../../helpers/productTypes";
+import {RoomFront} from "../../helpers/roomTypes";
 
 const getEditProductLink = (editor: UserTypesType, purchase_order_name: string, room_name: string, user_id: MaybeUndefined<string>, product_id: string, _id: string): string => {
     switch (editor) {
@@ -28,16 +29,15 @@ const getEditProductLink = (editor: UserTypesType, purchase_order_name: string, 
     }
 }
 
-const RoomCartItem: FC<{ item: CartItemFrontType }> = ({item}) => {
+const RoomCartItem: FC<{ item: CartItemFrontType, room:RoomFront, purchase_order_name:string, user_id:MaybeUndefined<string> }> = ({item, room, purchase_order_name, user_id}) => {
     const dispatch = useAppDispatch();
-    const {loading_cart_items, rooms} = useAppSelector<RoomsState>(state => state.room);
+    const {loading_cart_items} = useAppSelector<RoomsState>(state => state.room);
     const {amount, note, _id, price, product_id, product_type, room_id} = item;
     const productAPI = getProductById(product_id, product_type === 'standard');
-    const {room_name, purchase_order_name, user_id} = useParams();
-    const room = rooms.find(el => el._id === room_id);
     const editor = useEditor();
-    if (!room || !productAPI || !purchase_order_name || !room_name) return null;
+    if (!productAPI || !purchase_order_name) return null;
     const {name} = productAPI;
+    const {activeProductCategory, _id:room_front_id, purchase_order_id, ...materials} = room
     const img = getCartImagePath(room, productAPI, item);
 
     function changeAmount(type: changeAmountType) {
@@ -45,7 +45,7 @@ const RoomCartItem: FC<{ item: CartItemFrontType }> = ({item}) => {
     }
 
     if (loading_cart_items) return <Loading/>
-    const edit_link = getEditProductLink(editor, purchase_order_name, room_name, user_id, product_id.toString(), _id.toString())
+    const edit_link = getEditProductLink(editor, purchase_order_name, room.name, user_id, product_id.toString(), _id.toString())
     return (
         <div className={s.cartItem} data-uuid={_id}>
             <div className={s.cartItemTop}>
@@ -61,7 +61,7 @@ const RoomCartItem: FC<{ item: CartItemFrontType }> = ({item}) => {
             </div>
 
             <div>
-                <CartItemOptions item={item}/>
+                <CartItemOptions item={item} productAPI={productAPI} materials={materials}/>
                 {note &&
                     <div className={s.itemOption}>
                         <span>Note:</span>

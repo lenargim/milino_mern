@@ -49,17 +49,16 @@ const CustomPartRight: FC<CustomPartRight> = ({
             setFieldValue('price', newPrice)
         }
     }, [{...values}])
-
     switch (type) {
         case "custom":
-            return <CustomPartCabinet product={customPartProduct} filtered_materials_array={filtered_materials_array}/>
+            return <CustomPartCabinet product={customPartProduct} materials={materials} filtered_materials_array={filtered_materials_array}/>
         case "glass-door":
             return <CustomPartGlassDoorForm product={customPartProduct} filtered_materials_array={filtered_materials_array}/>
         case "glass-shelf":
             return <CustomPartGlassShelfForm/>
         case "panel":
         case "backing":
-            return <CustomPartPanel product={customPartProduct} filtered_materials_array={filtered_materials_array}/>
+            return <CustomPartPanel product={customPartProduct} materials={materials} filtered_materials_array={filtered_materials_array}/>
         case "pvc":
             return <CustomPartPVC filtered_materials_array={filtered_materials_array}/>
         case "led-accessories":

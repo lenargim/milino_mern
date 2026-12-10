@@ -4,7 +4,7 @@ import {
     AttrItemType, BoxMaterialColorType, ClosetAccessoriesTypes,
     CustomPartType, CustomTypes,
     DoorColorType, FinishSidesTypes, GlassAndMirrorTypes, GlassNamesTypes, hingeTypes, JeweleryInsertsType,
-    materialDataType, MaybeEmpty,
+    materialDataType, materialsLimitsType, MaybeEmpty,
     MaybeNull,
     MaybeUndefined, MechanismType,
     priceItem,
@@ -20,7 +20,6 @@ import {
 } from "./productTypes";
 import settings from './../api/settings.json'
 import {
-    addToCartCustomPartAPI,
     checkDoors,
     convertDoorAccessories,
     getAttributes,
@@ -833,7 +832,7 @@ export const getProductRange = (priceData: MaybeUndefined<pricePart[]>, category
 }
 
 export const getSizeLimitsFromData = (product_id: number, isAngle: MaybeUndefined<AngleType>): MaybeUndefined<sizeLimitsType> => {
-    let limits = sizes.find(size => size.productIds.includes(product_id))?.limits;
+    let limits = sizes.find(size => size.productIds.includes(product_id))?.limits as MaybeUndefined<sizeLimitsType>;
     if (limits && isAngle) limits = {...limits, depth: limits?.width};
     return limits
 }
@@ -1406,8 +1405,8 @@ export const calculateProduct = (cabinetItem: CartAPI, materialData: materialDat
     const tablePrice = getTablePrice(width, height, depth, tablePriceData);
     console.log('------------------------------')
     console.log(`tablePrice ${tablePrice}`)
-    const isSizeValid = checkProductSize(width, height, depth, sizeLimit, tablePrice);
-    if (!isSizeValid) return 0;
+    // const isSizeValid = checkProductSize(width, height, depth, sizeLimit, tablePrice);
+    // if (!isSizeValid) return 0;
     const startPrice = getStartPrice(tablePrice, materialData, options);
     const size_coef = getSizeCoef(cabinetItem, tablePriceData, product);
     console.log(`size_coef ${size_coef}`)

@@ -1348,7 +1348,7 @@ export const getProductPriceAPI = (cart_item: CartAPI, room: RoomNewType, materi
     if (isCustomPart(product_or_custom)) {
         return getCustomPartPrice(product_or_custom, room, cart_item);
     } else {
-        const sizeLimit: MaybeUndefined<sizeLimitsType> = sizes.find(size => size.productIds.includes(product_id))?.limits;
+        const sizeLimit: MaybeUndefined<sizeLimitsType> = getSizeLimitsFromData(product_id, product_or_custom.isAngle);
         const tablePriceData = getProductPriceRange(product_id, materialData);
         if (!tablePriceData || !sizeLimit) return 0;
         return calculateProduct(cart_item, materialData, tablePriceData, sizeLimit, product_or_custom)
@@ -1877,7 +1877,7 @@ export const getProductInitialFormValues = (productData: ProductTableDataType, c
 
 const getInitialSizes = (customPart: CustomPartType, initialMaterialData: MaybeNull<materialsCustomPart>, materials: RoomMaterialsFormType): InitialSizesType => {
     const {width, height, depth, width_range, height_range, initial_width, initial_height, id} = customPart;
-    const sizeLimit = getCustomPartMaterialsArraySizeLimits(id, initialMaterialData?.name, materials);
+    const sizeLimit = getCustomPartMaterialsArraySizeLimits(id, initialMaterialData?.name || '', materials);
     const w = initial_width ?? width ?? (width_range ? getLimit(width_range) : getLimit(sizeLimit?.width));
     const h = initial_height ?? height ?? (height_range ? getLimit(height_range) : getLimit(sizeLimit?.height));
     const d = initialMaterialData?.depth ?? depth ?? getLimit(sizeLimit?.depth);
@@ -2246,7 +2246,7 @@ export function pluralizeName(name: string, oneOf: string[]): string {
 }
 
 
-export const getCustomPartMaterialsArraySizeLimits = (id: number, material: MaybeUndefined<CustomPartMaterialsArraySizeLimitsType>, materials: RoomMaterialsFormType): MaybeUndefined<materialsLimitsType> => {
+export const getCustomPartMaterialsArraySizeLimits = (id: number, material: MaybeEmpty<CustomPartMaterialsArraySizeLimitsType>, materials: RoomMaterialsFormType): MaybeUndefined<materialsLimitsType> => {
     const color = getIsRTAorSystemCloset(materials.category) ? materials.box_color : materials.door_color;
     // const is_special_milino = ["Desert Oak", "White Oak", "White Gloss", "Brown Oak", "Glacier Oak", "Grey Woodline", "Ivory Woodline", "Sable Wood", "Ultra Matte White", "Ultra Matte Grey", "Ultra Matte Volcano"].includes(color)
 
@@ -2643,3 +2643,35 @@ export const isCartAPIEqual = (
 ): boolean => {
     return isEqual(cart1, cart2);
 };
+
+
+export const getSizeWarnings = (item: CartItemFrontType, sizeLimit: MaybeUndefined<sizeLimitsType | materialsLimitsType>) => {
+    const {width, height, depth} = item;
+    if (!sizeLimit) return null;
+    let {width: widthLimit, height: heightLimit, depth: depthLimit} = sizeLimit;
+
+    type DimensionKey = 'width' | 'height' | 'depth';
+    type DimensionsWarning = Partial<Record<DimensionKey, string>>;
+
+    const dimensions: Record<DimensionKey, { value: number; limit: MaybeUndefined<[number, number]> }> = {
+        width: {value: width, limit: widthLimit},
+        height: {value: height, limit: heightLimit},
+        depth: {value: depth, limit: depthLimit},
+    };
+
+    const errors: DimensionsWarning = {};
+
+    (Object.keys(dimensions) as DimensionKey[]).forEach((key) => {
+        const {value, limit} = dimensions[key];
+        if (!limit) return null;
+        if (value < limit[0]) {
+            errors[key] = `Minimum ${key} ${getFraction(limit[0])} inches`;
+        } else if (value > limit[1]) {
+            errors[key] = `Maximum ${key} ${getFraction(limit[1])} inches`;
+        }
+    });
+    const warning: MaybeNull<DimensionsWarning> =
+        Object.keys(errors).length > 0 ? errors : null;
+    if (!warning) return null;
+    return warning;
+}

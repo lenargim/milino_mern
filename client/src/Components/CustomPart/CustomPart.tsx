@@ -5,6 +5,7 @@ import {
     useAppDispatch
 } from "../../helpers/helpers";
 import {
+    CustomPartMaterialsArraySizeLimitsType,
     CustomPartType, GlassAndMirrorTypes, GlassNamesTypes, LedAccessoriesFormType, LEDType, MaybeEmpty,
     MaybeNull,
     MaybeUndefined
@@ -81,7 +82,7 @@ export type CustomPartFormType = {
     width_string: string,
     height_string: string,
     depth_string: string,
-    material: string,
+    material: MaybeEmpty<CustomPartMaterialsArraySizeLimitsType>,
     note: string,
     price: number,
     glass_door: string[],

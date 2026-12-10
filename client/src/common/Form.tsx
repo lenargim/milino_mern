@@ -9,7 +9,7 @@ import {getFraction, getVariableType, NumericQuantityRounded} from "../helpers/h
 import EyeOff from "../assets/img/Eye-Off";
 import EyeOn from "../assets/img/Eye-on";
 import NestedErrorMessage from "./ErrorForNestedFields";
-import {MaybeUndefined} from "../helpers/productTypes";
+import {MaybeNull, MaybeUndefined} from "../helpers/productTypes";
 import DatePicker from "react-datepicker";
 import 'react-datepicker/dist/react-datepicker.css';
 import {addMonths, addWeeks} from 'date-fns';
@@ -351,17 +351,24 @@ export const ProductCheckboxBoolean: FC<ProductCheckboxBooleanType> = ({name, va
 }
 
 
-export const ProductInputCustom: FC<{ name: string, label?: string }> = ({
-                                                                             name,
-                                                                             label
-                                                                         }) => {
+export const ProductInputCustom: FC<{ name: string, label?: string, size_limit?: number[] }> = ({
+                                                                                                   name,
+                                                                                                   label,
+                                                                                                   size_limit,
+                                                                                               }) => {
     const numberName = name.replace('_string', '')
     const [field] = useField(name);
     const [fieldNumber, , helpers] = useField(numberName);
     const result = NumericQuantityRounded(field.value) || '';
+    const [sizeErrorMessage, setSizeErrorMessage] = useState<MaybeNull<string>>(null);
 
     useEffect(() => {
         if (fieldNumber.value !== result) helpers.setValue(result);
+
+        if (result && size_limit) {
+            if (result < size_limit[0]) setSizeErrorMessage(`Minimum ${size_limit[0]} inches`);
+            if (result > size_limit[1]) setSizeErrorMessage(`Maximum ${size_limit[1]} inches`);
+        }
     }, [result])
 
     return (
@@ -385,6 +392,7 @@ export const ProductInputCustom: FC<{ name: string, label?: string }> = ({
             <div className={styles.error}>
                 <ErrorMessage name={name} component="span"/>
                 <NestedErrorMessage name={fieldNumber.name}/>
+                {sizeErrorMessage && <span>{sizeErrorMessage}</span>}
             </div>
         </div>
     )
@@ -676,10 +684,11 @@ export const FileInput: FC<FileInputInterface> = ({
     );
 };
 
-export const UserTypeRadioInput: FC<{ name: string }> = ({name
-                                                                                                           }) => {
+export const UserTypeRadioInput: FC<{ name: string }> = ({
+                                                             name
+                                                         }) => {
     const [field] = useField(name);
-    const arr:UserBasicTypesType[] = ['designer', 'manager'];
+    const arr: UserBasicTypesType[] = ['designer', 'manager'];
 
     return (
         <div className={styles.userType}>{
@@ -687,7 +696,7 @@ export const UserTypeRadioInput: FC<{ name: string }> = ({name
                 <div key={i} className={[styles.userTypeItem].join(' ')}>
                     <Field type="radio" name={name} value={value} id={`${name}_${value}`}/>
                     <label htmlFor={`${name}_${value}`}
-                           className={['button small', styles.userLabel, field.value === value ? styles.userLabelActive: ''].join(' ')}>
+                           className={['button small', styles.userLabel, field.value === value ? styles.userLabelActive : ''].join(' ')}>
                         <span>I'm a {value}</span>
                     </label>
                 </div>

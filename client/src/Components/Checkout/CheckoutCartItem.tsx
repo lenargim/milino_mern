@@ -30,7 +30,7 @@ const CheckoutCartItem: FC<{ el: CartItemFrontType }> = ({el}) => {
     if (!product) return null;
     const {name} = product;
     const img = getCartImagePath(room, product, el);
-
+    const {activeProductCategory, _id:room_front_id, purchase_order_id, ...materials} = room
 
     function changeAmount(type: changeAmountType) {
         dispatch(updateCartAmount({room_id, _id, amount: type === 'minus' ? amount - 1 : amount + 1}))
@@ -45,7 +45,7 @@ const CheckoutCartItem: FC<{ el: CartItemFrontType }> = ({el}) => {
                     <CustomCabinetMarker isStandard={isStandard} />
                 </div>
                 <div>
-                    <CartItemOptions item={el}/>
+                    <CartItemOptions item={el} productAPI={product} materials={materials} />
                 </div>
                 {note && <div className={s.note}>*{note}</div>}
             </div>

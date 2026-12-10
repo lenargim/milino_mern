@@ -168,9 +168,9 @@ export type materialsCustomPart = {
 }
 
 export type materialsLimitsType = {
-    width?: number[],
-    height?: number[],
-    depth?: number[]
+    width?: [number,number],
+    height?: [number,number],
+    depth?: [number,number]
 }
 
 export interface materialDataType extends RoomMaterialsFormType {
@@ -198,11 +198,6 @@ export type AttrWithoutDescType = {
 export type ImgFieldType = {
     value: string,
     img: string
-}
-
-export interface customAttrItem {
-    name: string,
-    values: customItemType[],
 }
 
 export type pricePart = {
@@ -235,12 +230,12 @@ export type priceItem = {
 
 export type prices = priceItem[]
 
-export type customItemType = {
-    type: productTypings,
-    value: number | string,
-    minWidth?: number,
-    maxWidth?: number
-}
+// export type customItemType = {
+//     type: productTypings,
+//     value: number | string,
+//     minWidth?: number,
+//     maxWidth?: number
+// }
 
 export type valueItemType = {
     type: productTypings,
@@ -251,34 +246,32 @@ export type valueItemType = {
     maxWidth?: number
 }
 
-export type itemImg = {
-    type: productTypings,
-    value: string
-}
+// export type itemImg = {
+//     type: productTypings,
+//     value: string
+// }
+//
+// export type settingItemType = {
+//     id: number,
+//     minPrice: number,
+//     multiplier: number
+// }
 
-
-export type settingItemType = {
-    id: number,
-    minPrice: number,
-    multiplier: number
-}
-
-
-export type profileItem = { value: string, label: string, glassDoorType: number }
-
-
-export type settingSizesType = {
-    [key: string]: {
-        width: number[],
-        height: number[],
-        depth: number[]
-    }
-}
+// export type profileItem = { value: string, label: string, glassDoorType: number }
+//
+//
+// export type settingSizesType = {
+//     [key: string]: {
+//         width: number[],
+//         height: number[],
+//         depth: number[]
+//     }
+// }
 
 export type sizeLimitsType = {
-    width: number[],
-    height: number[],
-    depth: number[]
+    width: [number,number],
+    height: [number,number],
+    depth: [number,number]
 }
 
 export type CabinetType = {
@@ -287,9 +280,9 @@ export type CabinetType = {
     room: RoomFront
 }
 
-export type DepthRangeType = {
-    [key: string]: number,
-}
+// export type DepthRangeType = {
+//     [key: string]: number,
+// }
 
 export type productRangeType = {
     widthRange: number[],
@@ -306,27 +299,27 @@ export type productDataToCalculatePriceType = {
     blindArr?: number[],
 }
 
-export type StandardProductDataToCalculatePriceType = {
-    doorValues?: valueItemType[],
-    blindArr?: number[],
-    filteredOptions: string[],
-    drawersQty: number,
-    shelfsQty: number
-}
-
-export type customPartDataToCalculatePriceType = {
-    priceData?: pricePart[],
-    productRange: productRangeType,
-    sizeLimit?: sizeLimitsType,
-}
-
-export type productSizesType = {
-    width: number,
-    height: number,
-    depth: number,
-    maxWidth: number,
-    maxHeight: number
-}
+// export type StandardProductDataToCalculatePriceType = {
+//     doorValues?: valueItemType[],
+//     blindArr?: number[],
+//     filteredOptions: string[],
+//     drawersQty: number,
+//     shelfsQty: number
+// }
+//
+// export type customPartDataToCalculatePriceType = {
+//     priceData?: pricePart[],
+//     productRange: productRangeType,
+//     sizeLimit?: sizeLimitsType,
+// }
+//
+// export type productSizesType = {
+//     width: number,
+//     height: number,
+//     depth: number,
+//     maxWidth: number,
+//     maxHeight: number
+// }
 
 export type CartExtrasType = {
     ptoDoors: number,

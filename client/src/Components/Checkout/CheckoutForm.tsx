@@ -26,7 +26,13 @@ import {useEditor} from "../../helpers/EditorContext";
 import PDFOrderNoPrice from "../PDFOrder/PDFOrderNoPrice";
 import PDFPurchaseOrderNoPrice from "../PDFOrder/PDFPurchaseOrderNoPrice";
 
-export type ButtonType = 'save-room' | 'save-room-no-prices' | 'send-room' | 'save-po' | 'save-po-no-prices' | 'send-po';
+export type ButtonType =
+    'save-room'
+    | 'save-room-no-prices'
+    | 'send-room'
+    | 'save-po'
+    | 'save-po-no-prices'
+    | 'send-po';
 
 export type CheckoutFormType = {
     name: string,
@@ -51,7 +57,7 @@ const CheckoutForm: FC = () => {
     const clickedButtonRef = useRef<MaybeNull<ButtonType>>(null);
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const {purchase_orders} = useAppSelector<PurchaseOrdersState>(state => state.purchase_order);
-    const {room} = useOutletContext<{room: RoomFront}>();
+    const {room} = useOutletContext<{ room: RoomFront }>();
     const user = useAuthUser();
     const is_my_project = useEditor() === 'designer';
     const editable_user = useAppSelector(state => state.admin.editable_user);
@@ -85,6 +91,7 @@ const CheckoutForm: FC = () => {
                 const cartWithJPG = checkoutCartItemWithImg(cart_items, room);
                 const room_blob = await pdf(<PDFOrder values={validatedValues}
                                                       materialStrings={materialStrings}
+                                                      materials={materials}
                                                       cart={cartWithJPG}/>).toBlob();
                 saveAs(room_blob, `${fileName}.pdf`);
                 break;
@@ -92,8 +99,9 @@ const CheckoutForm: FC = () => {
             case "save-room-no-prices": {
                 const cartWithJPG = checkoutCartItemWithImg(cart_items, room);
                 const room_blob = await pdf(<PDFOrderNoPrice values={validatedValues}
-                                                      materialStrings={materialStrings}
-                                                      cart={cartWithJPG}/>).toBlob();
+                                                             materialStrings={materialStrings}
+                                                             materials={materials}
+                                                             cart={cartWithJPG}/>).toBlob();
                 saveAs(room_blob, `${fileName}_no_price.pdf`);
                 break;
             }
@@ -101,6 +109,7 @@ const CheckoutForm: FC = () => {
                 const po_rooms_api = await getPurchaseRoomsOrder(purchase_order_id);
                 if (!po_rooms_api) return;
                 const po_blob = await pdf(<PDFPurchaseOrder values={validatedValues}
+                                                            materials={materials}
                                                             po_rooms_api={po_rooms_api}/>).toBlob();
                 saveAs(po_blob, `${fileName}.pdf`);
                 break;
@@ -109,7 +118,8 @@ const CheckoutForm: FC = () => {
                 const po_rooms_api = await getPurchaseRoomsOrder(purchase_order_id);
                 if (!po_rooms_api) return;
                 const po_blob = await pdf(<PDFPurchaseOrderNoPrice values={validatedValues}
-                                                            po_rooms_api={po_rooms_api}/>).toBlob();
+                                                                   materials={materials}
+                                                                   po_rooms_api={po_rooms_api}/>).toBlob();
                 saveAs(po_blob, `${fileName}_no_price.pdf`);
                 break;
             }
@@ -117,6 +127,7 @@ const CheckoutForm: FC = () => {
                 const cartWithJPG = checkoutCartItemWithImg(cart_items, room);
                 const room_blob = await pdf(<PDFOrder values={validatedValues}
                                                       materialStrings={materialStrings}
+                                                      materials={materials}
                                                       cart={cartWithJPG}/>).toBlob();
                 const RoomFormData = await createOrderFormRoomData(room, cart_items, room_blob, validatedValues, fileName, date);
                 const res = await sendOrder(RoomFormData, textToLink(company));
@@ -128,6 +139,7 @@ const CheckoutForm: FC = () => {
                 const po_rooms_api = await getPurchaseRoomsOrder(purchase_order_id);
                 if (!po_rooms_api) return;
                 const po_blob = await pdf(<PDFPurchaseOrder values={validatedValues}
+                                                            materials={materials}
                                                             po_rooms_api={po_rooms_api}/>).toBlob();
                 const POFormData = await createOrderFormData(po_rooms_api, po_blob, validatedValues, fileName, date);
                 const res = await sendOrder(POFormData, textToLink(company));
@@ -176,7 +188,6 @@ const CheckoutForm: FC = () => {
                 onSubmit={handleSubmit}
         >
             {({values, errors}) => {
-                console.log(errors)
                 return (
                     <Form className={[s.form].join(' ')}>
                         <h1>Checkout</h1>

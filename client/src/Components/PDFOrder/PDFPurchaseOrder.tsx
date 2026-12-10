@@ -5,7 +5,7 @@ import {
     getCartTotal, getMaterialStrings,
 } from "../../helpers/helpers";
 import logo from '../../assets/img/black-logo.jpg'
-import {RoomOrderType} from "../../helpers/roomTypes";
+import {RoomMaterialsFormType, RoomOrderType} from "../../helpers/roomTypes";
 import {s} from "./PDFOrder"
 import PdfTable from "./PDFTable";
 import {MaterialStringsType} from "../../common/Materials";
@@ -15,10 +15,15 @@ import PDFRoomUserData from "./PDFRoomUserData";
 import {CheckoutFormType} from "../Checkout/CheckoutForm";
 
 
-const PDFPurchaseOrder: FC<{ values: CheckoutFormType, po_rooms_api: RoomOrderType[] }> = ({
-                                                                                                 values,
-                                                                                                 po_rooms_api
-                                                                                             }) => {
+const PDFPurchaseOrder: FC<{
+    values: CheckoutFormType,
+    po_rooms_api: RoomOrderType[],
+    materials: RoomMaterialsFormType
+}> = ({
+          values,
+          po_rooms_api,
+          materials
+      }) => {
     type ProcessedRoom = {
         name: string;
         materialStrings: MaterialStringsType;
@@ -57,7 +62,7 @@ const PDFPurchaseOrder: FC<{ values: CheckoutFormType, po_rooms_api: RoomOrderTy
             <Page orientation="landscape" style={s.page}>
                 <Image style={s.logo} src={logo}/>
                 <View>
-                    <PDFRoomUserData values={values} />
+                    <PDFRoomUserData values={values}/>
                     <Text>Rooms in Purchase order: {po_rooms_api.length}</Text>
                     <Text>Total price (All rooms): ${totalPOPrice.toFixed(1)}</Text>
                 </View>
@@ -74,7 +79,7 @@ const PDFPurchaseOrder: FC<{ values: CheckoutFormType, po_rooms_api: RoomOrderTy
                         <View>
                             <Text style={s.h1}>Room Name: {name}</Text>
                             <PdfRoomMaterials materialStrings={materialStrings}/>
-                            <PdfTable cart={cartsFront}/>
+                            <PdfTable cart={cartsFront} materials={materials}/>
                             <View style={s.cartTotal}><Text>Total ${totalRoomPrice}</Text></View>
                         </View>
                     </Page>
