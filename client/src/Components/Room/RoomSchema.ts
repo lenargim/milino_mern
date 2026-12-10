@@ -3,7 +3,7 @@ import {ObjectSchema} from "yup";
 import {
     DoorTypesType, FinishTypes, golaNames,
     GolaType, golaTypeNames,
-    GolaTypesType, grooveNames, GrooveType, rodNames, RodType,
+    GolaTypesType, grooveNames, GrooveType,
     roomCategories,
     RoomCategoriesType,
     RoomMaterialsFormType
@@ -18,6 +18,8 @@ import {
     isGolaShown, getIsLeatherOrRTAorSystemCloset,
 } from "../../helpers/helpers";
 import {MaterialsAPI} from '../../api/materials'
+import {HangingRodEnum, HangingRodEnumType} from "../../helpers/Enums";
+import {getEnumValues} from "../../helpers/EnumsFunctions";
 
 export const RoomSchema = (reservedNames: string[] = []): ObjectSchema<RoomMaterialsFormType> => {
     return (
@@ -141,13 +143,13 @@ export const RoomSchema = (reservedNames: string[] = []): ObjectSchema<RoomMater
                         .max(80, 'Too long note')
                         .required('Leather Note is required')
                 }),
-            rod: Yup.mixed<MaybeEmpty<RodType>>()
+            rod: Yup.mixed<MaybeEmpty<HangingRodEnumType>>()
                 .default('')
                 .when('category', {
                     is: (val: MaybeEmpty<RoomCategoriesType>) => {
                         return getIsCloset(val)
                     },
-                    then: schema => schema.oneOf(rodNames,'Please choose hanging rod type')
+                    then: schema => schema.oneOf(getEnumValues(HangingRodEnum),'Please choose hanging rod type')
                 }),
         })
     )

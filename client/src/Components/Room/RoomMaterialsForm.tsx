@@ -32,7 +32,8 @@ import {
     getIsRTAorSystemCloset,
     getIsCloset,
     getIsFilledDrawerBlock,
-    getIsFilledLeatherBlock, getIsLeatherOrRTAorSystemCloset, getGolaCategoryName, getFrameWidthArr, isCartEqual
+    getIsFilledLeatherBlock, getIsLeatherOrRTAorSystemCloset, getGolaCategoryName, getFrameWidthArr, isCartEqual,
+    convertToArrWithImg
 } from "../../helpers/helpers";
 import s from "./room.module.sass";
 import {TextInput} from "../../common/Form";
@@ -45,6 +46,8 @@ import {
 } from "../../helpers/roomTypes";
 import {usePrevious} from "../../utils/customHooks";
 import {MaterialsAPI} from "../../api/materials";
+import {HangingRodEnum} from "../../helpers/Enums";
+import {getEnumValues} from "../../helpers/EnumsFunctions";
 
 const {
     categories,
@@ -56,7 +59,6 @@ const {
     leatherType: leatherTypeArr,
     grain,
     groove: grooveArr,
-    rod: rodArr
 } = MaterialsAPI;
 
 export const materialsFormInitial: RoomMaterialsFormType = {
@@ -86,7 +88,7 @@ function shouldClearFormData(category: MaybeEmpty<RoomCategoriesType>, prevCateg
 }
 
 const RoomMaterialsForm: FC<{ isRoomNew: boolean }> = ({isRoomNew}) => {
-    const dispatch = useAppDispatch()
+    // const dispatch = useAppDispatch()
     const {values, setFieldValue, isValid, isSubmitting, setValues, errors} = useFormikContext<RoomMaterialsFormType>();
     const {
         name,
@@ -234,7 +236,8 @@ const RoomMaterialsForm: FC<{ isRoomNew: boolean }> = ({isRoomNew}) => {
     const showLeatherType = isLeatherType(isLeather,isFilledDrawerBlock);
     const showLeatherNote = isLeatherNote(showLeatherType, leather);
     const isFilledLeatherBlock = getIsFilledLeatherBlock(isLeather, leather, leather_note);
-    const showClosetRod = isClosetRod(isCloset, isLeather, isFilledLeatherBlock, isFilledDrawerBlock)
+    const showClosetRod = isClosetRod(isCloset, isLeather, isFilledLeatherBlock, isFilledDrawerBlock);
+
     return (
         <Form className={s.roomForm}>
             <TextInput type="text" label={roomNameText} name="name" autoFocus={true}/>
@@ -273,7 +276,7 @@ const RoomMaterialsForm: FC<{ isRoomNew: boolean }> = ({isRoomNew}) => {
             {showLeatherType &&
             <RoomMaterialsDataType data={leatherTypeArr} value={leather ?? ''} name="leather" label="Leather"/>}
             {showLeatherNote && <TextInput type="text" value={leather_note} name="leather_note" label="Note"/>}
-            {showClosetRod && <RoomMaterialsDataType data={rodArr} value={rod} name='rod'
+            {showClosetRod && <RoomMaterialsDataType data={convertToArrWithImg(getEnumValues(HangingRodEnum))} value={rod} name='rod'
                                                      label="Hanging rods"/>}
             {isValid && <button disabled={isSubmitting} className="button yellow" type="submit">{submitText}</button>}
         </Form>

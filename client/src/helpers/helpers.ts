@@ -45,7 +45,6 @@ import {
     getProductPriceRange,
     getProductRange, getSizeLimitsFromData
 } from "./calculatePrice";
-import sizes from "../api/sizes.json";
 import {MaterialStringsType} from "../common/Materials";
 import {
     CustomPartFormType, CustomPartShelvesType,
@@ -71,7 +70,6 @@ import {
     LEDAccessoriesType, PanelAccessoriesTypeAPI
 } from "./cartTypes";
 import {
-    BoxMaterialType,
     colorType, CustomPartsImgListItem, DataToJSONType, doorType, DoorTypesType, DrawerAPIType,
     finishNames, finishType, FinishTypes,
     GolaType,
@@ -88,10 +86,7 @@ import {numericQuantity, NumericQuantityOptions} from "numeric-quantity";
 import {AnyObject, TestContext} from "yup";
 import {BorderType} from "../Components/Product/ProductLED";
 import {
-    CustomPartDoublePanel, CustomPartDoublePanelKeyType,
-    CustomPartDoublePanelType,
-    CustomPartShelves,
-    CustomPartShelvesEnumType,
+    CustomPartDoublePanel,
     getKeyByValue, getValueByKey
 } from "./Enums";
 import {UserType} from "../api/apiTypes";
@@ -1094,7 +1089,7 @@ export const getDrawerColorArr = (drawers: DrawerAPIType[], drawer_brand: string
 
 }
 
-export const getDoorTypeArr = (doors: doorType[], gola: MaybeEmpty<GolaType>, isLeather: boolean, isBuildIn:boolean): doorType[] => {
+export const getDoorTypeArr = (doors: doorType[], gola: MaybeEmpty<GolaType>, isLeather: boolean, isBuildIn: boolean): doorType[] => {
     let arr = doors.filter(el => !el.is_hide);
     if (gola) {
         arr = arr.filter(el => el.value !== 'Standard Size Shaker');
@@ -1508,11 +1503,6 @@ export const getSliderCategories = (room: RoomType): SliderCategoriesItemType =>
         case "Cabinet System Closet":
             return API["Cabinet System Closet"] as SliderCategoriesItemType;
     }
-}
-
-export const getCustomPartShelvesNameByIndex = (index: number): MaybeEmpty<CustomPartShelvesEnumType> => {
-    if (index in CustomPartShelves) return CustomPartShelves[index as keyof typeof CustomPartShelves];
-    return '';
 }
 
 export const isShowShelvesBlock = (id: number): boolean => {
@@ -2674,4 +2664,11 @@ export const getSizeWarnings = (item: CartItemFrontType, sizeLimit: MaybeUndefin
         Object.keys(errors).length > 0 ? errors : null;
     if (!warning) return null;
     return warning;
+}
+
+export const convertToArrWithImg = (values: string[]) => {
+    return values.map(value => ({
+        value: value,
+        img: `${value}.jpg`
+    }))
 }

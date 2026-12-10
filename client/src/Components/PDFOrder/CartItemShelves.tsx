@@ -1,8 +1,8 @@
 import React, {FC} from 'react';
 import {s} from './PDFOrder'
 import {CartCustomShelvesAPI} from "../../helpers/cartTypes";
-import {getCustomPartShelvesNameByIndex} from "../../helpers/helpers";
 import {Text, View} from "@react-pdf/renderer";
+import {getCustomPartShelvesNameByIndex} from "../../helpers/EnumsFunctions";
 
 const CartItemShelves: FC<{ shelves: CartCustomShelvesAPI }> = ({shelves}) => {
     const {qty, index, color} = shelves

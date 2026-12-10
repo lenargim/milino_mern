@@ -4,7 +4,7 @@ import {
     AttrItemType, BoxMaterialColorType, ClosetAccessoriesTypes,
     CustomPartType, CustomTypes,
     DoorColorType, FinishSidesTypes, GlassAndMirrorTypes, GlassNamesTypes, hingeTypes, JeweleryInsertsType,
-    materialDataType, materialsLimitsType, MaybeEmpty,
+    materialDataType, MaybeEmpty,
     MaybeNull,
     MaybeUndefined, MechanismType,
     priceItem,
@@ -32,10 +32,9 @@ import {
     getLedHeight,
     getLEDProductCartPrice,
     getLedWidth,
-    getProductById,
     getSquare,
     getWidthToCalculateDoor,
-    hasGlassShelfColor, isCustomPart,
+    hasGlassShelfColor,
     isHingeHolesBlock,
     isPanelCutoutBlock, notNegative,
 } from "./helpers";
@@ -44,14 +43,15 @@ import standardProductsPrices from '../api/standartProductsPrices.json'
 import productPrices from '../api/prices.json'
 import ro_drawer_prices from '../api/ro_drawer_prices.json'
 import sizes from './../api/sizes.json'
-import {DoorTypesType, FinishTypes, RodType, RoomCategoriesType, RoomMaterialsFormType} from "./roomTypes";
-import {CartAPI, CartCustomTypeAPI, CartItemFrontType, CartLEDAPI, StandardDoorAPIType} from "./cartTypes";
+import {DoorTypesType, FinishTypes, RoomCategoriesType, RoomMaterialsFormType} from "./roomTypes";
+import {CartAPI, CartCustomTypeAPI, CartLEDAPI, StandardDoorAPIType} from "./cartTypes";
 import {
     DoorAccessoryAPIType, DrawerInserts, DrawerROType, GrooveAPIType,
     RTAClosetAPIType
 } from "../Components/CustomPart/CustomPart";
 import {PanelsFormAPIType} from "../Components/CustomPart/CustomPartStandardPanel";
 import {BoxMaterialType} from "./roomTypes";
+import {HangingRodEnumType} from "./Enums";
 
 // собираем уникальные значения
 export const getAllowedValues = (data: pricePart[], key: keyof pricePart): number[] => {
@@ -463,7 +463,7 @@ export function getMechanismPrice(mechanism: MaybeUndefined<string>, hasMechanis
     return hasMechanism.attributes.find(el => el.name === mechanism)?.price ?? 0;
 }
 
-export const getRodPrice = (room_category: MaybeEmpty<RoomCategoriesType>, width: number, rod: MaybeEmpty<RodType>, qty: number): number => {
+export const getRodPrice = (room_category: MaybeEmpty<RoomCategoriesType>, width: number, rod: MaybeEmpty<HangingRodEnumType>, qty: number): number => {
     if (!getIsCloset(room_category) || rod === 'Oval Chrome (Default)') return 0;
     return 3 * width * qty;
 }
