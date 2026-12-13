@@ -15,7 +15,6 @@ import {
     productRangeType,
     ProductType,
     productTypings,
-    sizeLimitsType,
     valueItemType
 } from "./productTypes";
 import settings from './../api/settings.json'
@@ -42,7 +41,6 @@ import {productChangeMaterialType,} from "../store/reducers/generalSlice";
 import standardProductsPrices from '../api/standartProductsPrices.json'
 import productPrices from '../api/prices.json'
 import ro_drawer_prices from '../api/ro_drawer_prices.json'
-import sizes from './../api/sizes.json'
 import {DoorTypesType, FinishTypes, RoomCategoriesType, RoomMaterialsFormType} from "./roomTypes";
 import {CartAPI, CartCustomTypeAPI, CartLEDAPI, StandardDoorAPIType} from "./cartTypes";
 import {
@@ -52,6 +50,7 @@ import {
 import {PanelsFormAPIType} from "../Components/CustomPart/CustomPartStandardPanel";
 import {BoxMaterialType} from "./roomTypes";
 import {HangingRodEnumType} from "./Enums";
+import {getProductLimits, ProductDimensionLimits} from "../api/sizes";
 
 // собираем уникальные значения
 export const getAllowedValues = (data: pricePart[], key: keyof pricePart): number[] => {
@@ -831,8 +830,8 @@ export const getProductRange = (priceData: MaybeUndefined<pricePart[]>, category
     }
 }
 
-export const getSizeLimitsFromData = (product_id: number, isAngle: MaybeUndefined<AngleType>): MaybeUndefined<sizeLimitsType> => {
-    let limits = sizes.find(size => size.productIds.includes(product_id))?.limits as MaybeUndefined<sizeLimitsType>;
+export const getSizeLimitsFromData = (product_id: number, isAngle: MaybeUndefined<AngleType>): MaybeUndefined<ProductDimensionLimits> => {
+    let limits = getProductLimits(product_id);
     if (limits && isAngle) limits = {...limits, depth: limits?.width};
     return limits
 }
@@ -1398,7 +1397,7 @@ const getRodsQty = (attrArr: { name: string, value: number }[]): number => {
 
 
 
-export const calculateProduct = (cabinetItem: CartAPI, materialData: materialDataType, tablePriceData: pricePart[], sizeLimit: sizeLimitsType, product: ProductType): number => {
+export const calculateProduct = (cabinetItem: CartAPI, materialData: materialDataType, tablePriceData: pricePart[], sizeLimit: ProductDimensionLimits, product: ProductType): number => {
     const {attributes} = product
     const {width, height, depth, options} = cabinetItem;
     const image_active_number = resolveTypeByDimensions(attributes, width, height);
@@ -1416,18 +1415,18 @@ export const calculateProduct = (cabinetItem: CartAPI, materialData: materialDat
     return totalPrice * settings.global_price_coef
 }
 
-const checkProductSize = (customWidth: number, customHeight: number, customDepth: number, sizeLimit: sizeLimitsType, tablePrice: number): boolean => {
-    const settingMinWidth = sizeLimit.width[0];
-    const settingMaxWidth = sizeLimit.width[1];
-    const settingMinHeight = sizeLimit.height[0];
-    const settingMaxHeight = sizeLimit.height[1];
-    const settingMinDepth = sizeLimit.depth[0];
-    const settingMaxDepth = sizeLimit.depth[1];
-    const isFitMinMaxWidth = (customWidth >= settingMinWidth) && (customWidth <= settingMaxWidth);
-    const isFitMinMaxHeight = (customHeight >= settingMinHeight) && (customHeight <= settingMaxHeight);
-    const isFitMinMaxDepth = (customDepth >= settingMinDepth) && (customDepth <= settingMaxDepth);
-    return !(!isFitMinMaxWidth || !isFitMinMaxHeight || !isFitMinMaxDepth || !tablePrice);
-}
+// const checkProductSize = (customWidth: number, customHeight: number, customDepth: number, sizeLimit: ProductDimensionLimits, tablePrice: number): boolean => {
+//     const settingMinWidth = sizeLimit.width[0];
+//     const settingMaxWidth = sizeLimit.width[1];
+//     const settingMinHeight = sizeLimit.height[0];
+//     const settingMaxHeight = sizeLimit.height[1];
+//     const settingMinDepth = sizeLimit.depth[0];
+//     const settingMaxDepth = sizeLimit.depth[1];
+//     const isFitMinMaxWidth = (customWidth >= settingMinWidth) && (customWidth <= settingMaxWidth);
+//     const isFitMinMaxHeight = (customHeight >= settingMinHeight) && (customHeight <= settingMaxHeight);
+//     const isFitMinMaxDepth = (customDepth >= settingMinDepth) && (customDepth <= settingMaxDepth);
+//     return !(!isFitMinMaxWidth || !isFitMinMaxHeight || !isFitMinMaxDepth || !tablePrice);
+// }
 
 const getAttributesProductPrices = (cart: CartAPI, product: ProductType, materialData: materialDataType, image_active_number: productTypings): AttributesPrices => {
     const {

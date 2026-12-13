@@ -57,7 +57,7 @@ const ProductLayout: FC<CabinetFormType> = ({
         hasCornerSideWidth
     } = product;
 
-    const {productPriceData, tablePriceData, widthRange, heightRange, depthRange, materialData, sizeLimit} = productData
+    const {productPriceData, tablePriceData, widthRange, heightRange, depthRange, materialData, sizeLimit} = productData;
     const {cartId} = useParams();
     const buttonText = !cartId ? 'Add to cart' : 'Update Product'
 

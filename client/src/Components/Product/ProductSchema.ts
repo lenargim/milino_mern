@@ -5,8 +5,7 @@ import {
     hingeArr,
     MaybeUndefined,
     ProductOptionsType,
-    ProductType,
-    sizeLimitsType
+    ProductType
 } from "../../helpers/productTypes";
 import {AnyObject, ObjectSchema, TestContext} from "yup";
 import {
@@ -16,10 +15,11 @@ import {
     testMinMaxCustomLimit
 } from "../../helpers/helpers";
 import {BorderType} from "./ProductLED";
+import {ProductDimensionLimits} from "../../api/sizes";
 
 export const alignmentOptions = ['Center', 'From Face', 'From Back'] as const;
 
-export function getProductSchema(product: ProductType, sizeLimit: sizeLimitsType): ObjectSchema<any> {
+export function getProductSchema(product: ProductType, sizeLimit: ProductDimensionLimits): ObjectSchema<any> {
     const {isAngle, product_type, middleSectionDefault, isBlind, hasCornerSideWidth} = product
     const blindDoorMinMax = settings.blindDoor;
 

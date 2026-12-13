@@ -366,8 +366,10 @@ export const ProductInputCustom: FC<{ name: string, label?: string, size_limit?:
         if (fieldNumber.value !== result) helpers.setValue(result);
 
         if (result && size_limit) {
-            if (result < size_limit[0]) setSizeErrorMessage(`Minimum ${size_limit[0]} inches`);
-            if (result > size_limit[1]) setSizeErrorMessage(`Maximum ${size_limit[1]} inches`);
+            const min = getFraction(size_limit[0])
+            const max = getFraction(size_limit[1])
+            if (result < size_limit[0]) setSizeErrorMessage(`Minimum ${min} inches`);
+            if (result > size_limit[1]) setSizeErrorMessage(`Maximum ${max} inches`);
         }
     }, [result])
 

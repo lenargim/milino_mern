@@ -19,7 +19,6 @@ import {
     ProductType,
     productTypings,
     ProductFormType,
-    sizeLimitsType,
     valueItemType,
     ProductOrCustomType,
     ProductTableDataType,
@@ -92,6 +91,7 @@ import {
 import {UserType} from "../api/apiTypes";
 import {CheckoutFormType} from "../Components/Checkout/CheckoutForm";
 import isEqual from 'lodash/isEqual';
+import {ProductDimensionLimits} from "../api/sizes";
 
 export const urlRegex = /^((ftp|http|https):\/\/)?(www.)?(?!.*(ftp|http|https|www.))[a-zA-Z0-9_-]+(\.[a-zA-Z]+)+((\/)[\w#]+)*(\/\w+\?[a-zA-Z0-9_]+=\w+(&[a-zA-Z0-9_]+=\w+)*)?$/gm
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector
@@ -241,9 +241,9 @@ export function isCustomPart(product: ProductOrCustomType): product is CustomPar
     return product.product_type === 'custom';
 }
 
-export function isCartCustomPartType(values: CartItemFrontType | CustomPartFormType): values is CartItemFrontType {
-    return '_id' in values;
-}
+// export function isCartCustomPartType(values: CartItemFrontType | CustomPartFormType): values is CartItemFrontType {
+//     return '_id' in values;
+// }
 
 export const getProductImage = (room: RoomType, product: ProductOrCustomType, values: ProductFormType | CustomPartFormType): string => {
     if (isCustomPart(product)) {
@@ -264,7 +264,6 @@ export const getCartImagePath = (room: RoomNewType, product: ProductOrCustomType
         return getProductImagePath(room, product, values.hinge ?? values.corner);
     }
 }
-
 
 const getRoomCategoryByProductCategory = (prod_cat: productCategory): MaybeEmpty<RoomCategoriesType> => {
     switch (prod_cat) {
@@ -1343,7 +1342,7 @@ export const getProductPriceAPI = (cart_item: CartAPI, room: RoomNewType, materi
     if (isCustomPart(product_or_custom)) {
         return getCustomPartPrice(product_or_custom, room, cart_item);
     } else {
-        const sizeLimit: MaybeUndefined<sizeLimitsType> = getSizeLimitsFromData(product_id, product_or_custom.isAngle);
+        const sizeLimit = getSizeLimitsFromData(product_id, product_or_custom.isAngle);
         const tablePriceData = getProductPriceRange(product_id, materialData);
         if (!tablePriceData || !sizeLimit) return 0;
         return calculateProduct(cart_item, materialData, tablePriceData, sizeLimit, product_or_custom)
@@ -2635,7 +2634,7 @@ export const isCartAPIEqual = (
 };
 
 
-export const getSizeWarnings = (item: CartItemFrontType, sizeLimit: MaybeUndefined<sizeLimitsType | materialsLimitsType>) => {
+export const getSizeWarnings = (item: CartItemFrontType, sizeLimit: MaybeUndefined<ProductDimensionLimits | materialsLimitsType>) => {
     const {width, height, depth} = item;
     if (!sizeLimit) return null;
     let {width: widthLimit, height: heightLimit, depth: depthLimit} = sizeLimit;
@@ -2672,3 +2671,11 @@ export const convertToArrWithImg = (values: string[]) => {
         img: `${value}.jpg`
     }))
 }
+
+// export const getAllCabinets = () => {
+//     const prods = cabinets.filter(el => el.product_type === 'cabinet');
+//     return prods.map(prod => ({
+//         id: prod.id,
+//         name: prod.name,
+//     }))
+// }

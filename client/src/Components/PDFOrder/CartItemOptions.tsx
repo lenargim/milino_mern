@@ -9,12 +9,12 @@ import {
     CustomPartType,
     materialsLimitsType,
     MaybeUndefined,
-    ProductType,
-    sizeLimitsType
+    ProductType
 } from "../../helpers/productTypes";
 import {RoomMaterialsFormType} from "../../helpers/roomTypes";
 import {s} from './PDFOrder'
 import {getSizeLimitsFromData} from "../../helpers/calculatePrice";
+import {ProductDimensionLimits} from "../../api/sizes";
 
 const CartItemOptions: FC<{
     item: CartItemFrontType,
@@ -45,7 +45,7 @@ export default CartItemOptions
 
 const Warning: FC<{
     item: CartItemFrontType,
-    sizeLimit: MaybeUndefined<sizeLimitsType | materialsLimitsType>
+    sizeLimit: MaybeUndefined<ProductDimensionLimits | materialsLimitsType>
 }> = ({item, sizeLimit}) => {
     const warnings = getSizeWarnings(item, sizeLimit);
     console.log(warnings);

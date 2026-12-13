@@ -9,11 +9,11 @@ import {
     CustomPartType,
     materialsLimitsType,
     MaybeUndefined,
-    ProductType,
-    sizeLimitsType
+    ProductType
 } from "../../helpers/productTypes";
 import s from './sidebar.module.sass'
 import {RoomMaterialsFormType} from "../../helpers/roomTypes";
+import {ProductDimensionLimits} from "../../api/sizes";
 
 const CartItemOptions: FC<{
     item: CartItemFrontType,
@@ -53,7 +53,7 @@ export default CartItemOptions;
 
 const Warning: FC<{
     item: CartItemFrontType,
-    sizeLimit: MaybeUndefined<sizeLimitsType | materialsLimitsType>
+    sizeLimit: MaybeUndefined<ProductDimensionLimits | materialsLimitsType>
 }> = ({item, sizeLimit}) => {
     const warnings = getSizeWarnings(item, sizeLimit);
     if (!warnings) return null;

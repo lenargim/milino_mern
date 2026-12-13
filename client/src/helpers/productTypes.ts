@@ -5,6 +5,7 @@ import {DoorAccessoryType} from "../Components/CustomPart/CustomPart";
 import {PanelsFormType} from "../Components/CustomPart/CustomPartStandardPanel";
 import {DoorSizesArrType} from "../Components/CustomPart/CustomPartStandardDoorForm";
 import {colorOption} from "../Components/CustomPart/CustomPartGolaProfile";
+import {ProductDimensionLimits} from "../api/sizes";
 
 export type productTypings = 1 | 2 | 3 | 4
 export type pricesTypings = 1 | 2 | 3 | 'wood_veneer';
@@ -268,11 +269,11 @@ export type valueItemType = {
 //     }
 // }
 
-export type sizeLimitsType = {
-    width: [number,number],
-    height: [number,number],
-    depth: [number,number]
-}
+// export type sizeLimitsType = {
+//     width: [number,number],
+//     height: [number,number],
+//     depth: [number,number]
+// }
 
 export type CabinetType = {
     product: ProductType,
@@ -402,7 +403,7 @@ export type ProductFormType = {
 export type ProductTableDataType = {
     materialData: materialDataType,
     tablePriceData: pricePart[],
-    sizeLimit: sizeLimitsType,
+    sizeLimit: ProductDimensionLimits,
     widthRange: number[],
     heightRange: number[],
     depthRange: number[],

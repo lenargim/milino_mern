@@ -31,7 +31,7 @@ const Product: FC<ProductComponentType> = ({
     const dispatch = useAppDispatch();
     const {sizeLimit} = productData;
     const navigate = useNavigate();
-    const {_id: room_id} = room
+    const {_id: room_id} = room;
     return (
         <Formik
             initialValues={initialProductValues}
