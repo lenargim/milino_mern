@@ -37,6 +37,7 @@ export type GlassNamesTypes = typeof glassNames[number];
 export type ProductApiType = 'cabinet' | 'standard' | 'custom';
 export type CustomTypes =
     'custom'
+    | 'open_cabinet'
     | 'panel'
     | 'pvc'
     | 'glass-door'
@@ -95,6 +96,7 @@ interface BaseProduct {
     images: string[],
     initial_width?: number,
     initial_height?: number
+    initial_depth?: number
 }
 
 export const ProductOptionsTypes = ["PTO for drawers","PTO for doors","Servo-Drive","Box from finish material","Glass Door","Glass Shelf","Farm Sink","False Front on top"] as const;
@@ -421,7 +423,8 @@ export type CustomPartTableDataType = {
     initialDoorAccessories: MaybeNull<DoorAccessoryType[]>,
     initialStandardPanels: MaybeNull<PanelsFormType>,
     initialLEDAccessories: MaybeNull<LedAccessoriesFormType>,
-    standardDoorData: MaybeNull<DoorSizesArrType[]>
+    standardDoorData: MaybeNull<DoorSizesArrType[]>,
+    id:number
 }
 
 export type InitialSizesType = {

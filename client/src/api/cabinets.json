@@ -6186,7 +6186,7 @@
     "id": 900,
     "product_type": "custom",
     "name": "Open Cabinet",
-    "type": "custom",
+    "type": "open_cabinet",
     "materials_array": [
       {
         "name": "Milino"
@@ -6230,7 +6230,10 @@
       {
         "name": "OneSkin"
       }
-    ]
+    ],
+    "initial_width": 24,
+    "initial_height": 30,
+    "initial_depth": 13
   },
   {
     "id": 905,

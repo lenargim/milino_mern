@@ -86,12 +86,13 @@ import {AnyObject, TestContext} from "yup";
 import {BorderType} from "../Components/Product/ProductLED";
 import {
     CustomPartDoublePanel,
-    getKeyByValue, getValueByKey
+    getKeyByValue, getValueByKey, OpenCabinetSidesEnum
 } from "./Enums";
 import {UserType} from "../api/apiTypes";
 import {CheckoutFormType} from "../Components/Checkout/CheckoutForm";
 import isEqual from 'lodash/isEqual';
 import {ProductDimensionLimits} from "../api/sizes";
+import {getEnumKeyByValue, getEnumNameByIndex} from "./EnumsFunctions";
 
 export const urlRegex = /^((ftp|http|https):\/\/)?(www.)?(?!.*(ftp|http|https|www.))[a-zA-Z0-9_-]+(\.[a-zA-Z]+)+((\/)[\w#]+)*(\/\w+\?[a-zA-Z0-9_]+=\w+(&[a-zA-Z0-9_]+=\w+)*)?$/gm
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector
@@ -780,7 +781,8 @@ export const addToCartCustomPartAPI = (values: CustomPartFormType, product: Cust
         led,
         amount,
         shelves,
-        painted_molding
+        painted_molding,
+        open_cabinet_sides
     } = values;
 
     const {id, product_type, name} = product;
@@ -927,6 +929,10 @@ export const addToCartCustomPartAPI = (values: CustomPartFormType, product: Cust
 
     // painted molding
     if (painted_molding) forceSetPath(preparedProduct, 'custom.painted_molding', painted_molding);
+    if (open_cabinet_sides) {
+        const val = getEnumKeyByValue(OpenCabinetSidesEnum, open_cabinet_sides);
+        if (isNumber(val)) forceSetPath(preparedProduct, 'custom.open_cabinet_sides', val);
+    }
 
     return preparedProduct;
 }
@@ -1504,10 +1510,6 @@ export const getSliderCategories = (room: RoomType): SliderCategoriesItemType =>
     }
 }
 
-export const isShowShelvesBlock = (id: number): boolean => {
-    const arr: number[] = [900];
-    return arr.includes(id)
-}
 export const formatDateToTextShort = (dateApi: Date): string => {
     const date = new Date(dateApi);
     const options: Intl.DateTimeFormatOptions = {
@@ -1865,11 +1867,11 @@ export const getProductInitialFormValues = (productData: ProductTableDataType, c
 }
 
 const getInitialSizes = (customPart: CustomPartType, initialMaterialData: MaybeNull<materialsCustomPart>, materials: RoomMaterialsFormType): InitialSizesType => {
-    const {width, height, depth, width_range, height_range, initial_width, initial_height, id} = customPart;
+    const {width, height, depth, width_range, height_range, initial_width, initial_height, initial_depth, id} = customPart;
     const sizeLimit = getCustomPartMaterialsArraySizeLimits(id, initialMaterialData?.name || '', materials);
     const w = initial_width ?? width ?? (width_range ? getLimit(width_range) : getLimit(sizeLimit?.width));
     const h = initial_height ?? height ?? (height_range ? getLimit(height_range) : getLimit(sizeLimit?.height));
-    const d = initialMaterialData?.depth ?? depth ?? getLimit(sizeLimit?.depth);
+    const d = initial_depth ?? initialMaterialData?.depth ?? depth ?? getLimit(sizeLimit?.depth);
     return {
         initial_width: w,
         initial_height: h,
@@ -1896,6 +1898,7 @@ export const getCustomPartInitialTableData = (custom_part: CustomPartType, mater
         null;
 
     return {
+        id: custom_part.id,
         initialMaterialData,
         initialSizes,
         initialDoorAccessories: initialDoorAccessoriesData,
@@ -1925,11 +1928,13 @@ export const getCustomPartInitialFormValues = (customPartData: CustomPartTableDa
         initialDoorAccessories,
         initialStandardPanels,
         initialLEDAccessories,
-        standardDoorData
+        standardDoorData,
+        id
     } = customPartData;
 
     if (!cartItemValues) {
-        const {initial_width, initial_height, initial_depth} = initialSizes
+        const {initial_width, initial_height, initial_depth} = initialSizes;
+        const openCabinetSides = id === 900 ? OpenCabinetSidesEnum[0] : null
         return {
             width_string: getFraction(initial_width),
             height_string: getFraction(initial_height),
@@ -1958,6 +1963,7 @@ export const getCustomPartInitialFormValues = (customPartData: CustomPartTableDa
             led: ledEmpty,
             shelves: shelvesEmpty,
             painted_molding: null,
+            open_cabinet_sides: openCabinetSides,
             note: '',
             amount: 1,
             price: 0
@@ -1984,6 +1990,7 @@ export const getCustomPartInitialFormValues = (customPartData: CustomPartTableDa
         }
 
         let paintedMoldingValues = null
+        let openCabinetSidesValues = null
 
         if (custom) {
             const {
@@ -1992,7 +1999,8 @@ export const getCustomPartInitialFormValues = (customPartData: CustomPartTableDa
                 rta_closet,
                 panel_accessories,
                 shelves: shelvesAPI,
-                painted_molding
+                painted_molding,
+                open_cabinet_sides
             } = custom;
 
             if (accessories) {
@@ -2093,6 +2101,7 @@ export const getCustomPartInitialFormValues = (customPartData: CustomPartTableDa
             }
 
             if (painted_molding) paintedMoldingValues = painted_molding;
+            if (open_cabinet_sides) openCabinetSidesValues = getEnumNameByIndex(OpenCabinetSidesEnum, open_cabinet_sides);
         }
 
         return {
@@ -2124,6 +2133,7 @@ export const getCustomPartInitialFormValues = (customPartData: CustomPartTableDa
             } : ledEmpty,
             shelves: shelvesValues,
             painted_molding: paintedMoldingValues,
+            open_cabinet_sides: openCabinetSidesValues,
             amount,
             note: note || '',
             price: 0,
@@ -2672,10 +2682,4 @@ export const convertToArrWithImg = (values: string[]) => {
     }))
 }
 
-// export const getAllCabinets = () => {
-//     const prods = cabinets.filter(el => el.product_type === 'cabinet');
-//     return prods.map(prod => ({
-//         id: prod.id,
-//         name: prod.name,
-//     }))
-// }
+export const isNumber = (val: unknown): val is number => typeof val === 'number';

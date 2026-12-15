@@ -20,7 +20,7 @@ import {RoomMaterialsFormType} from "../../helpers/roomTypes";
 import {addProduct, updateProduct} from "../../store/reducers/roomSlice";
 import st from "../Profile/profile.module.sass";
 import {useNavigate} from "react-router-dom";
-import {CustomPartDoublePanelType} from "../../helpers/Enums";
+import {CustomPartDoublePanelType, OpenCabinetSidesEnumType} from "../../helpers/Enums";
 
 type FilterAccessory = 'aventos' | 'hinge' | 'PTO' | 'servo';
 
@@ -98,6 +98,7 @@ export type CustomPartFormType = {
     shelves: CustomPartShelvesType,
     led: LEDType,
     painted_molding: MaybeNull<number>,
+    open_cabinet_sides: MaybeNull<OpenCabinetSidesEnumType>
     amount: number,
 }
 
@@ -175,6 +176,7 @@ const CustomPart: FC<CustomPartFCType> = ({
                     resetForm();
                     setSubmitting(false)
                 }
+
             }}
         >
             <div className={st.product}>

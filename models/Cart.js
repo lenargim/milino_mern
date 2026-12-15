@@ -175,6 +175,10 @@ const CustomSchema = new mongoose.Schema({
     painted_molding: {
         type: Number,
         default: undefined,
+    },
+    open_cabinet_sides: {
+        type: Number,
+        default: undefined,
     }
 }, {
     _id: false

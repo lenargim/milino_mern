@@ -97,7 +97,8 @@ export type CartCustomTypeAPI = {
     mechanism?: string,
     extra_rollouts?: number,
     shelves?: CartCustomShelvesAPI,
-    painted_molding?: number
+    painted_molding?: number,
+    open_cabinet_sides?: number
 }
 
 export type CartCustomShelvesAPI = {

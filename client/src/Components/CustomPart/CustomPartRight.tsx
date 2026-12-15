@@ -22,6 +22,7 @@ import CustomPartRODrawer from "./CustomPartRODrawer";
 import CustomPartGlassShelfForm from "./CustomPartGlassShelfForm";
 import CustomPartGlassDoorForm from "./CustomPartGlassDoorForm";
 import CustomPartQtyOnly from "./CustomPartQtyOnly";
+import CustomPartOpenCabinet from "./CustomPartOpenCabinet";
 
 
 type CustomPartRight = {
@@ -52,6 +53,8 @@ const CustomPartRight: FC<CustomPartRight> = ({
     switch (type) {
         case "custom":
             return <CustomPartCabinet product={customPartProduct} materials={materials} filtered_materials_array={filtered_materials_array}/>
+        case "open_cabinet":
+            return <CustomPartOpenCabinet product={customPartProduct} materials={materials} filtered_materials_array={filtered_materials_array} />
         case "glass-door":
             return <CustomPartGlassDoorForm product={customPartProduct} filtered_materials_array={filtered_materials_array}/>
         case "glass-shelf":

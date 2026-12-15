@@ -6,7 +6,7 @@ import s from "../Product/product.module.sass";
 import {ProductInputCustom, TextInput} from "../../common/Form";
 import CustomPartSubmit from "./CustomPartSubmit";
 import CustomPartMaterialsArray from "./CustomPartMaterialsArray";
-import {getCustomPartMaterialsArraySizeLimits, isLedBlock, isShowShelvesBlock} from "../../helpers/helpers";
+import {getCustomPartMaterialsArraySizeLimits, isLedBlock} from "../../helpers/helpers";
 import CustomPartShelvesBlock from "./CustomPartShelvesBlock";
 import ProductLED from "../Product/ProductLED";
 import {RoomMaterialsFormType} from "../../helpers/roomTypes";
@@ -32,7 +32,6 @@ const CustomPartCabinet: FC<CustomPartCabinetType> = ({product, filtered_materia
     }, [material, values])
 
     const showLedBlock = isLedBlock(id)
-    const showShelvesBlock = isShowShelvesBlock(id)
     return (
         <Form>
             <div className={s.block}>
@@ -53,7 +52,6 @@ const CustomPartCabinet: FC<CustomPartCabinetType> = ({product, filtered_materia
                     <ProductInputCustom name="depth_string" size_limit={sizeLimit?.depth}/>
                 </div>
             </div>
-            {showShelvesBlock ? <CustomPartShelvesBlock /> : null}
             {showLedBlock ? <ProductLED id={id} /> : null}
             <CustomPartMaterialsArray filtered_materials_array={filtered_materials_array} />
             <div className={s.block}>

@@ -44,3 +44,12 @@ export const HangingRodEnum = {
     4: 'Matte Nickel'
 } as const satisfies EnumConfig;
 export type HangingRodEnumType = typeof HangingRodEnum[keyof typeof HangingRodEnum];
+
+
+export const OpenCabinetSidesEnum = {
+    0: 'Screwed Sides',
+    1: 'Glued Left Side',
+    2: 'Glued Right Side',
+    3: 'Glued Sides',
+} as const;
+export type OpenCabinetSidesEnumType = typeof OpenCabinetSidesEnum[keyof typeof OpenCabinetSidesEnum];
