@@ -8,20 +8,27 @@ import PDFRoomUserData from "./PDFRoomUserData";
 import {CheckoutFormType} from "../Checkout/CheckoutForm";
 import {s} from './PDFOrder'
 import PdfTableNoPrice from "./PDFTableNoPrice";
+import {RoomMaterialsFormType} from "../../helpers/roomTypes";
 
-const PDFOrderNoPrice: FC<{ values: CheckoutFormType, cart: CartItemFrontType[], materialStrings: MaterialStringsType }> = ({
-                                                                                                                     values,
-                                                                                                                     cart,
-                                                                                                                     materialStrings
-                                                                                                                 }) => (
+const PDFOrderNoPrice: FC<{
+    values: CheckoutFormType,
+    cart: CartItemFrontType[],
+    materials: RoomMaterialsFormType,
+    materialStrings: MaterialStringsType
+}> = ({
+          values,
+          cart,
+          materials,
+          materialStrings
+      }) => (
     <Document language="en">
         <Page orientation="landscape" style={s.page}>
             <Image style={s.logo} src={logo}/>
-            <PDFRoomUserData values={values} />
-            <PdfRoomMaterials materialStrings={materialStrings} />
+            <PDFRoomUserData values={values}/>
+            <PdfRoomMaterials materialStrings={materialStrings}/>
         </Page>
         <Page orientation="landscape" style={s.page}>
-            <PdfTableNoPrice cart={cart} />
+            <PdfTableNoPrice cart={cart} materials={materials} />
         </Page>
     </Document>
 );

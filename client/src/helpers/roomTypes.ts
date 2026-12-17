@@ -1,6 +1,7 @@
 import {MaybeEmpty, productCategory} from "./productTypes";
 import {CartAPI, CartOrder} from "./cartTypes";
 import {CheckoutFormType} from "../Components/Checkout/CheckoutForm";
+import {HangingRodEnumType} from "./Enums";
 
 export const roomCategories = ["Kitchen", "Vanity", "Build In Closet", "Leather Closet", "RTA Closet", "Cabinet System Closet"] as const;
 export const golaTypeNames = ['Regular Kitchen', 'Handless Kitchen', 'Regular Vanity', 'Gola Vanity'] as const;
@@ -11,7 +12,7 @@ export const boxMaterialNames = ['White Melamine', 'Gray Melamine', 'Gray Linen 
 export const leatherBoxMaterialNames = ['Milino', 'Syncron', 'Luxe', 'Ultrapan PET', 'Zenit', 'Ultrapan Acrylic', 'Wood Veneer', 'StyleLite'] as const;
 export const totalBoxMaterialNames = [...boxMaterialNames, ...leatherBoxMaterialNames] as const;
 export const grooveNames = ['1/4 rounded', '1/4 squared', '3/4 squared'] as const;
-export const rodNames = ["Oval Chrome (Default)", "Matte Black", "Satin Brass", "Satin Chrome", "Satin Nickel"] as const;
+// export const rodNames = ["Oval Chrome (Default)", "Matte Black", "Satin Brass", "Satin Chrome", "Satin Nickel"] as const;
 export const DrawerNames = ["Milino", "BLUM"] as const;
 
 export type RoomCategoriesType = typeof roomCategories[number];
@@ -21,7 +22,7 @@ export type DoorTypesType = typeof doorTypesNames[number];
 export type FinishTypes = typeof finishNames[number];
 export type BoxMaterialType = typeof totalBoxMaterialNames[number];
 export type GrooveType = typeof grooveNames[number];
-export type RodType = typeof rodNames[number];
+// export type RodType = typeof rodNames[number];
 export type DrawerType = typeof DrawerNames[number];
 
 export interface RoomMaterialsFormType {
@@ -34,7 +35,7 @@ export interface RoomMaterialsFormType {
     drawer_type: string,
     drawer_color: string,
     leather: string,
-    rod: MaybeEmpty<RodType>
+    rod: MaybeEmpty<HangingRodEnumType>
     name: string,
     category_gola_type: MaybeEmpty<GolaTypesType>
     gola: MaybeEmpty<GolaType>,
@@ -123,7 +124,7 @@ export type MaterialsType = {
     leatherType: materialsData[],
     grain: materialsData[],
     groove: materialsData[],
-    rod: materialsData[]
+    // rod: materialsData[]
 }
 
 export const customPartsImgList = [

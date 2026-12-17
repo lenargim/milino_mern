@@ -5,6 +5,7 @@ import {
     useAppDispatch
 } from "../../helpers/helpers";
 import {
+    CustomPartMaterialsArraySizeLimitsType,
     CustomPartType, GlassAndMirrorTypes, GlassNamesTypes, LedAccessoriesFormType, LEDType, MaybeEmpty,
     MaybeNull,
     MaybeUndefined
@@ -19,7 +20,7 @@ import {RoomMaterialsFormType} from "../../helpers/roomTypes";
 import {addProduct, updateProduct} from "../../store/reducers/roomSlice";
 import st from "../Profile/profile.module.sass";
 import {useNavigate} from "react-router-dom";
-import {CustomPartDoublePanelType} from "../../helpers/Enums";
+import {CustomPartDoublePanelType, OpenCabinetSidesEnumType} from "../../helpers/Enums";
 
 type FilterAccessory = 'aventos' | 'hinge' | 'PTO' | 'servo';
 
@@ -81,7 +82,7 @@ export type CustomPartFormType = {
     width_string: string,
     height_string: string,
     depth_string: string,
-    material: string,
+    material: MaybeEmpty<CustomPartMaterialsArraySizeLimitsType>,
     note: string,
     price: number,
     glass_door: string[],
@@ -97,6 +98,7 @@ export type CustomPartFormType = {
     shelves: CustomPartShelvesType,
     led: LEDType,
     painted_molding: MaybeNull<number>,
+    open_cabinet_sides: MaybeNull<OpenCabinetSidesEnumType>
     amount: number,
 }
 
@@ -142,7 +144,6 @@ type CustomPartFCType = {
     materials: RoomMaterialsFormType,
     room_id: string,
     custom_part: CustomPartType,
-    // customPartData: CustomPartTableDataType,
     initialCustomPartValues: CustomPartFormType,
     productEditId: MaybeUndefined<string>,
 }
@@ -159,6 +160,7 @@ const CustomPart: FC<CustomPartFCType> = ({
     return (
         <Formik
             initialValues={initialCustomPartValues}
+            enableReinitialize={true}
             validationSchema={getCustomPartSchema(custom_part, materials)}
             onSubmit={async (values: CustomPartFormType, {resetForm, setSubmitting}) => {
                 if (!custom_part || !values.price) return;
@@ -174,6 +176,7 @@ const CustomPart: FC<CustomPartFCType> = ({
                     resetForm();
                     setSubmitting(false)
                 }
+
             }}
         >
             <div className={st.product}>

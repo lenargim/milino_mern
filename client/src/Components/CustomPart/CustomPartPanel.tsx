@@ -3,7 +3,7 @@ import {Form, useFormikContext} from 'formik';
 import {CustomPartType, materialsCustomPart, MaybeNull} from "../../helpers/productTypes";
 import {CustomPartFormType} from "./CustomPart";
 import {
-    filterCustomPartsMaterialsArray, isFullPanelBlock,
+    filterCustomPartsMaterialsArray, getCustomPartMaterialsArraySizeLimits, isFullPanelBlock,
     isHingeHolesBlock,
     isLedBlock,
     isPanelCutoutBlock,
@@ -16,21 +16,24 @@ import CustomPartCutoutBlock from "./CustomPartCutoutBlock";
 import ProductLED from "../Product/ProductLED";
 import CustomPartMaterialsArray from "./CustomPartMaterialsArray";
 import CustomPartFullPanelBlock from "./CustomPartFullPanelBlock";
+import {RoomMaterialsFormType} from "../../helpers/roomTypes";
 
 type CustomPartPanelType = {
     product: CustomPartType,
-    filtered_materials_array:  MaybeNull<materialsCustomPart[]>
+    filtered_materials_array:  MaybeNull<materialsCustomPart[]>,
+    materials: RoomMaterialsFormType
 }
 
 
-const CustomPartPanel: FC<CustomPartPanelType> = ({product, filtered_materials_array}) => {
+const CustomPartPanel: FC<CustomPartPanelType> = ({product, filtered_materials_array, materials}) => {
     const {values, setFieldValue} = useFormikContext<CustomPartFormType>();
-    const {price} = values;
+    const {price, material} = values;
     const {id} = product;
     const showHingeHoles = isHingeHolesBlock(id)
     const showCutout = isPanelCutoutBlock(id)
     const showLedBlock = isLedBlock(id)
     const showFullPanelBlock = isFullPanelBlock(id)
+    const sizeLimit = getCustomPartMaterialsArraySizeLimits(id, material, materials);
 
     useEffect(() => {
         // Change depth for shaker panel
@@ -57,13 +60,13 @@ const CustomPartPanel: FC<CustomPartPanelType> = ({product, filtered_materials_a
             <div className={s.block}>
                 <h3>Width</h3>
                 <div className={s.options}>
-                    <ProductInputCustom name="width_string"/>
+                    <ProductInputCustom name="width_string" size_limit={sizeLimit?.width}/>
                 </div>
             </div>
             <div className={s.block}>
                 <h3>Height</h3>
                 <div className={s.options}>
-                    <ProductInputCustom name="height_string"/>
+                    <ProductInputCustom name="height_string" size_limit={sizeLimit?.height}/>
                 </div>
             </div>
             {showLedBlock ? <ProductLED id={id} /> : null}

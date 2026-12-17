@@ -4,9 +4,9 @@ import {
     convertCartAPIToFront, getMaterialStrings,
 } from "../../helpers/helpers";
 import logo from '../../assets/img/black-logo.jpg'
-import {RoomOrderType} from "../../helpers/roomTypes";
+import {RoomMaterialsFormType, RoomOrderType} from "../../helpers/roomTypes";
 import {s} from "./PDFOrder"
-import {MaterialStringsType} from "../../common/Materials";
+import materials, {MaterialStringsType} from "../../common/Materials";
 import {CartItemFrontType} from "../../helpers/cartTypes";
 import PdfRoomMaterials from "./PDFRoomMaterials";
 import PDFRoomUserData from "./PDFRoomUserData";
@@ -14,10 +14,15 @@ import {CheckoutFormType} from "../Checkout/CheckoutForm";
 import PdfTableNoPrice from "./PDFTableNoPrice";
 
 
-const PDFPurchaseOrderNoPrice: FC<{ values: CheckoutFormType, po_rooms_api: RoomOrderType[] }> = ({
-                                                                                                 values,
-                                                                                                 po_rooms_api
-                                                                                             }) => {
+const PDFPurchaseOrderNoPrice: FC<{
+    values: CheckoutFormType,
+    po_rooms_api: RoomOrderType[],
+    materials: RoomMaterialsFormType
+}> = ({
+          values,
+          po_rooms_api,
+          materials,
+      }) => {
     type ProcessedRoom = {
         name: string;
         materialStrings: MaterialStringsType;
@@ -51,7 +56,7 @@ const PDFPurchaseOrderNoPrice: FC<{ values: CheckoutFormType, po_rooms_api: Room
             <Page orientation="landscape" style={s.page}>
                 <Image style={s.logo} src={logo}/>
                 <View>
-                    <PDFRoomUserData values={values} />
+                    <PDFRoomUserData values={values}/>
                     <Text>Rooms in Purchase order: {po_rooms_api.length}</Text>
                 </View>
             </Page>
@@ -66,7 +71,7 @@ const PDFPurchaseOrderNoPrice: FC<{ values: CheckoutFormType, po_rooms_api: Room
                         <View>
                             <Text style={s.h1}>Room Name: {name}</Text>
                             <PdfRoomMaterials materialStrings={materialStrings}/>
-                            <PdfTableNoPrice cart={cartsFront}/>
+                            <PdfTableNoPrice cart={cartsFront} materials={materials}/>
                         </View>
                     </Page>
                 )

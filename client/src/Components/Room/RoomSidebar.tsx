@@ -56,7 +56,7 @@ const RoomSidebar: FC = () => {
                     </div>
                     {cart_items.map((item, key) => {
                         return (
-                            <RoomCartItem item={item} key={key}/>
+                            <RoomCartItem item={item} key={key} room={room} purchase_order_name={po.name} user_id={user_id}/>
                         )
                     })}
                 </div>

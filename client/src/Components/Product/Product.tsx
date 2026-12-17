@@ -31,7 +31,7 @@ const Product: FC<ProductComponentType> = ({
     const dispatch = useAppDispatch();
     const {sizeLimit} = productData;
     const navigate = useNavigate();
-    const {_id: room_id} = room
+    const {_id: room_id} = room;
     return (
         <Formik
             initialValues={initialProductValues}
@@ -41,7 +41,6 @@ const Product: FC<ProductComponentType> = ({
                 if (!product) return;
                 setSubmitting(true)
                 const cartData = addProductToCart(product, values, room_id, productEditId);
-                console.log(cartData)
                 if (productEditId) {
                     await dispatch(updateProduct({product: cartData}));
                     resetForm();

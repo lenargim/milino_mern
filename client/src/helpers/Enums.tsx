@@ -27,7 +27,6 @@ export const CustomPartShelves = {
 
 export type CustomPartShelvesEnumType = typeof CustomPartShelves[keyof typeof CustomPartShelves];
 
-
 export const CustomPartDoublePanel = {
     0: 'Full Panel',
     1: '6” Return'
@@ -35,3 +34,22 @@ export const CustomPartDoublePanel = {
 
 export type CustomPartDoublePanelType = typeof CustomPartDoublePanel[keyof typeof CustomPartDoublePanel];
 export type CustomPartDoublePanelKeyType = keyof typeof CustomPartDoublePanel;
+
+
+export const HangingRodEnum = {
+    0: 'Oval Chrome (Default)',
+    1: 'Matte Black',
+    2: 'Satin Brass',
+    3: 'Matte Chrome',
+    4: 'Matte Nickel'
+} as const satisfies EnumConfig;
+export type HangingRodEnumType = typeof HangingRodEnum[keyof typeof HangingRodEnum];
+
+
+export const OpenCabinetSidesEnum = {
+    0: 'Screwed Sides',
+    1: 'Glued Left Side',
+    2: 'Glued Right Side',
+    3: 'Glued Sides',
+} as const;
+export type OpenCabinetSidesEnumType = typeof OpenCabinetSidesEnum[keyof typeof OpenCabinetSidesEnum];

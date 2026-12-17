@@ -1,7 +1,7 @@
 import React, {FC} from 'react';
 import s from "./sidebar.module.sass";
 import {CartCustomShelvesAPI} from "../../helpers/cartTypes";
-import {getCustomPartShelvesNameByIndex} from "../../helpers/helpers";
+import {getCustomPartShelvesNameByIndex} from "../../helpers/EnumsFunctions";
 
 const CartItemShelves: FC<{ shelves: CartCustomShelvesAPI }> = ({shelves}) => {
     const {qty, index, color} = shelves

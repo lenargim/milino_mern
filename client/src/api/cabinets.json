@@ -210,8 +210,7 @@
 
     "options": [
       "Servo-Drive",
-      "Box from finish material",
-      "Glass Door"
+      "Box from finish material"
     ]
   },
   {
@@ -253,8 +252,7 @@
     "options": [
       "PTO for drawers",
       "Servo-Drive",
-      "Box from finish material",
-      "Glass Door"
+      "Box from finish material"
     ]
   },
   {
@@ -284,8 +282,7 @@
       }
     ],
     "options": [
-      "Box from finish material",
-      "Glass Door"
+      "Box from finish material"
     ]
   },
   {
@@ -1317,8 +1314,7 @@
     "widthDivider": 15,
     "options": [
       "Servo-Drive",
-      "Box from finish material",
-      "Glass Door"
+      "Box from finish material"
     ]
   },
   {
@@ -1359,8 +1355,7 @@
     "widthDivider": 15,
     "options": [
       "Servo-Drive",
-      "Box from finish material",
-      "Glass Door"
+      "Box from finish material"
     ]
   },
   {
@@ -1390,8 +1385,7 @@
       }
     ],
     "options": [
-      "Box from finish material",
-      "Glass Door"
+      "Box from finish material"
     ]
   },
   {
@@ -2674,7 +2668,6 @@
     "id": 119,
     "product_type": "cabinet",
     "isAngle": "flat",
-    "hasSolidWidth": true,
     "name": "WEAC",
     "category": "Wall Cabinets",
     "attributes": [
@@ -6193,7 +6186,7 @@
     "id": 900,
     "product_type": "custom",
     "name": "Open Cabinet",
-    "type": "custom",
+    "type": "open_cabinet",
     "materials_array": [
       {
         "name": "Milino"
@@ -6237,7 +6230,10 @@
       {
         "name": "OneSkin"
       }
-    ]
+    ],
+    "initial_width": 24,
+    "initial_height": 30,
+    "initial_depth": 13
   },
   {
     "id": 905,
@@ -6923,8 +6919,7 @@
       }
     ],
     "options": [
-      "Servo-Drive",
-      "Glass Door"
+      "Servo-Drive"
     ]
   },
   {
@@ -6965,8 +6960,7 @@
     ],
     "options": [
       "PTO for drawers",
-      "Servo-Drive",
-      "Glass Door"
+      "Servo-Drive"
     ]
   },
   {
@@ -6995,9 +6989,7 @@
         ]
       }
     ],
-    "options": [
-      "Glass Door"
-    ],
+    "options": [],
     "hasMechanism": {
       "label": "Spice Mechanism",
       "attributes": [

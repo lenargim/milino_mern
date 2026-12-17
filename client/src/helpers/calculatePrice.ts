@@ -1,7 +1,8 @@
 import {
     AngleType,
     AttributesPrices,
-    AttrItemType, BoxMaterialColorType, ClosetAccessoriesTypes, CustomPartType, CustomTypes,
+    AttrItemType, BoxMaterialColorType, ClosetAccessoriesTypes,
+    CustomPartType, CustomTypes,
     DoorColorType, FinishSidesTypes, GlassAndMirrorTypes, GlassNamesTypes, hingeTypes, JeweleryInsertsType,
     materialDataType, MaybeEmpty,
     MaybeNull,
@@ -14,7 +15,6 @@ import {
     productRangeType,
     ProductType,
     productTypings,
-    sizeLimitsType,
     valueItemType
 } from "./productTypes";
 import settings from './../api/settings.json'
@@ -31,7 +31,6 @@ import {
     getLedHeight,
     getLEDProductCartPrice,
     getLedWidth,
-    getProductById,
     getSquare,
     getWidthToCalculateDoor,
     hasGlassShelfColor,
@@ -42,15 +41,16 @@ import {productChangeMaterialType,} from "../store/reducers/generalSlice";
 import standardProductsPrices from '../api/standartProductsPrices.json'
 import productPrices from '../api/prices.json'
 import ro_drawer_prices from '../api/ro_drawer_prices.json'
-import sizes from './../api/sizes.json'
-import {DoorTypesType, FinishTypes, RodType, RoomCategoriesType, RoomMaterialsFormType} from "./roomTypes";
-import {CartAPI, CartCustomTypeAPI, CartItemFrontType, CartLEDAPI, StandardDoorAPIType} from "./cartTypes";
+import {DoorTypesType, FinishTypes, RoomCategoriesType, RoomMaterialsFormType} from "./roomTypes";
+import {CartAPI, CartCustomTypeAPI, CartLEDAPI, StandardDoorAPIType} from "./cartTypes";
 import {
     DoorAccessoryAPIType, DrawerInserts, DrawerROType, GrooveAPIType,
     RTAClosetAPIType
 } from "../Components/CustomPart/CustomPart";
 import {PanelsFormAPIType} from "../Components/CustomPart/CustomPartStandardPanel";
 import {BoxMaterialType} from "./roomTypes";
+import {HangingRodEnumType} from "./Enums";
+import {getProductLimits, ProductDimensionLimits} from "../api/sizes";
 
 // собираем уникальные значения
 export const getAllowedValues = (data: pricePart[], key: keyof pricePart): number[] => {
@@ -275,7 +275,7 @@ function getPvcPrice(per: number, product: ProductType, materialData: materialDa
     return +(per * coef).toFixed(2);
 }
 
-function getPVCPerimeter(doorWidth: number, doorHeight: number, product: ProductType):number {
+function getPVCPerimeter(doorWidth: number, doorHeight: number, product: ProductType): number {
     const {horizontal_line = 2} = product;
     return (horizontal_line * doorWidth + doorHeight * 2) / 12;
 }
@@ -462,7 +462,7 @@ export function getMechanismPrice(mechanism: MaybeUndefined<string>, hasMechanis
     return hasMechanism.attributes.find(el => el.name === mechanism)?.price ?? 0;
 }
 
-export const getRodPrice = (room_category: MaybeEmpty<RoomCategoriesType>, width: number, rod: MaybeEmpty<RodType>, qty: number): number => {
+export const getRodPrice = (room_category: MaybeEmpty<RoomCategoriesType>, width: number, rod: MaybeEmpty<HangingRodEnumType>, qty: number): number => {
     if (!getIsCloset(room_category) || rod === 'Oval Chrome (Default)') return 0;
     return 3 * width * qty;
 }
@@ -754,7 +754,7 @@ const getBoxMaterialCoef = (box_material: MaybeEmpty<BoxMaterialType>, box_color
     return 1;
 }
 
-const getBoxMaterialFinishCoef = (door_finish_material: string, door_color: string): number => {
+const getBoxMaterialFinishCoef = (door_finish_material: MaybeEmpty<FinishTypes>, door_color: string): number => {
     switch (door_finish_material) {
         case "Milino":
             const colorType = getDoorColorType(door_color);
@@ -764,6 +764,9 @@ const getBoxMaterialFinishCoef = (door_finish_material: string, door_color: stri
         case "Syncron":
         case "Finsa":
             return 1.845
+        case "Wood Veneer":
+        case "StyleLite":
+            return 5.405
         default:
             return 2.706
     }
@@ -827,8 +830,8 @@ export const getProductRange = (priceData: MaybeUndefined<pricePart[]>, category
     }
 }
 
-export const getSizeLimitsFromData = (product_id: number, isAngle: MaybeUndefined<AngleType>): MaybeUndefined<sizeLimitsType> => {
-    let limits = sizes.find(size => size.productIds.includes(product_id))?.limits;
+export const getSizeLimitsFromData = (product_id: number, isAngle: MaybeUndefined<AngleType>): MaybeUndefined<ProductDimensionLimits> => {
+    let limits = getProductLimits(product_id);
     if (limits && isAngle) limits = {...limits, depth: limits?.width};
     return limits
 }
@@ -1356,32 +1359,53 @@ export const getStandardPanelsPrice = (standard_panels: PanelsFormAPIType, is_pr
 const getRodsQty = (attrArr: { name: string, value: number }[]): number => {
     return attrArr.find(el => el.name.includes('Hanging Rod'))?.value ?? 0;
 }
-export const calculateCartPriceAfterMaterialsChange = (cart: CartItemFrontType[], materials: RoomMaterialsFormType): CartItemFrontType[] => {
-    return cart.map(cartItem => {
-        const {product_id, product_type} = cartItem;
-        const product_or_custom = getProductById(product_id, product_type === 'standard');
-        if (!product_or_custom) return cartItem;
-        if (product_type === 'custom') return cartItem;
-        const product = product_or_custom as unknown as ProductType;
-        const materialData = getMaterialData(materials, product_id)
-        const tablePriceData = getProductPriceRange(product_id, materialData);
-        if (!tablePriceData) return cartItem;
-        const sizeLimit: MaybeUndefined<sizeLimitsType> = sizes.find(size => size.productIds.includes(product_id))?.limits;
-        if (!sizeLimit) return cartItem;
-        const totalPrice = calculateProduct(cartItem, materialData, tablePriceData, sizeLimit, product);
-        return {...cartItem, price: totalPrice};
-    });
-}
+// export const calculateCartPriceAfterMaterialsChange = (cart: CartItemFrontType[], materials: RoomMaterialsFormType): CartItemFrontType[] => {
+//     return cart.map(cartItem => {
+//         const {product_id, product_type} = cartItem;
+//         const product_or_custom = getProductById(product_id, product_type === 'standard');
+//         if (!product_or_custom) return cartItem;
+//         return isCustomPart(product_or_custom)
+//             ? calculateCustomPartCartPriceAfterMaterialsChange(product_or_custom, cartItem, materials)
+//             : calculateProductCartPriceAfterMaterialsChange(product_or_custom, cartItem, materials);
+//     });
+// }
 
-export const calculateProduct = (cabinetItem: CartAPI, materialData: materialDataType, tablePriceData: pricePart[], sizeLimit: sizeLimitsType, product: ProductType): number => {
+// const calculateProductCartPriceAfterMaterialsChange = (product: ProductType, cartItem: CartItemFrontType, materials: RoomMaterialsFormType) => {
+//     const {product_id} = cartItem;
+//     const materialData = getMaterialData(materials, product_id)
+//     const tablePriceData = getProductPriceRange(product_id, materialData);
+//     if (!tablePriceData) return cartItem;
+//     const sizeLimit: MaybeUndefined<sizeLimitsType> = sizes.find(size => size.productIds.includes(product_id))?.limits;
+//     if (!sizeLimit) return cartItem;
+//     const totalPrice = calculateProduct(cartItem, materialData, tablePriceData, sizeLimit, product);
+//     return {...cartItem, price: totalPrice};
+// }
+//
+// const calculateCustomPartCartPriceAfterMaterialsChange = (custom_part: CustomPartType, cartItem: CartItemFrontType, materials: RoomMaterialsFormType): CartItemFrontType => {
+//     // Reset Box Material in RTA and System Closet after Material Change (Box Material)
+//     if (getIsRTAorSystemCloset(materials.category)) {
+//         const {subcategory, price, isStandard, image_active_number, exact_image, ...APIValues} = cartItem;
+//         if (APIValues.custom?.material && materials.box_material && materials.box_material !== APIValues.custom.material) {
+//             const newMaterial = setCustomPartMaterial(materials.box_material);
+//             const newAPIValues = {...APIValues, custom: {...APIValues.custom, material: newMaterial}}
+//             const newPrice = getCustomPartPrice(custom_part, materials, newAPIValues);
+//             return {...cartItem, ...newAPIValues, price: newPrice}
+//         }
+//     }
+//     return cartItem
+// }
+
+
+
+export const calculateProduct = (cabinetItem: CartAPI, materialData: materialDataType, tablePriceData: pricePart[], sizeLimit: ProductDimensionLimits, product: ProductType): number => {
     const {attributes} = product
     const {width, height, depth, options} = cabinetItem;
     const image_active_number = resolveTypeByDimensions(attributes, width, height);
     const tablePrice = getTablePrice(width, height, depth, tablePriceData);
     console.log('------------------------------')
     console.log(`tablePrice ${tablePrice}`)
-    const isSizeValid = checkProductSize(width, height, depth, sizeLimit, tablePrice);
-    if (!isSizeValid) return 0;
+    // const isSizeValid = checkProductSize(width, height, depth, sizeLimit, tablePrice);
+    // if (!isSizeValid) return 0;
     const startPrice = getStartPrice(tablePrice, materialData, options);
     const size_coef = getSizeCoef(cabinetItem, tablePriceData, product);
     console.log(`size_coef ${size_coef}`)
@@ -1391,18 +1415,18 @@ export const calculateProduct = (cabinetItem: CartAPI, materialData: materialDat
     return totalPrice * settings.global_price_coef
 }
 
-const checkProductSize = (customWidth: number, customHeight: number, customDepth: number, sizeLimit: sizeLimitsType, tablePrice: number): boolean => {
-    const settingMinWidth = sizeLimit.width[0];
-    const settingMaxWidth = sizeLimit.width[1];
-    const settingMinHeight = sizeLimit.height[0];
-    const settingMaxHeight = sizeLimit.height[1];
-    const settingMinDepth = sizeLimit.depth[0];
-    const settingMaxDepth = sizeLimit.depth[1];
-    const isFitMinMaxWidth = (customWidth >= settingMinWidth) && (customWidth <= settingMaxWidth);
-    const isFitMinMaxHeight = (customHeight >= settingMinHeight) && (customHeight <= settingMaxHeight);
-    const isFitMinMaxDepth = (customDepth >= settingMinDepth) && (customDepth <= settingMaxDepth);
-    return !(!isFitMinMaxWidth || !isFitMinMaxHeight || !isFitMinMaxDepth || !tablePrice);
-}
+// const checkProductSize = (customWidth: number, customHeight: number, customDepth: number, sizeLimit: ProductDimensionLimits, tablePrice: number): boolean => {
+//     const settingMinWidth = sizeLimit.width[0];
+//     const settingMaxWidth = sizeLimit.width[1];
+//     const settingMinHeight = sizeLimit.height[0];
+//     const settingMaxHeight = sizeLimit.height[1];
+//     const settingMinDepth = sizeLimit.depth[0];
+//     const settingMaxDepth = sizeLimit.depth[1];
+//     const isFitMinMaxWidth = (customWidth >= settingMinWidth) && (customWidth <= settingMaxWidth);
+//     const isFitMinMaxHeight = (customHeight >= settingMinHeight) && (customHeight <= settingMaxHeight);
+//     const isFitMinMaxDepth = (customDepth >= settingMinDepth) && (customDepth <= settingMaxDepth);
+//     return !(!isFitMinMaxWidth || !isFitMinMaxHeight || !isFitMinMaxDepth || !tablePrice);
+// }
 
 const getAttributesProductPrices = (cart: CartAPI, product: ProductType, materialData: materialDataType, image_active_number: productTypings): AttributesPrices => {
     const {

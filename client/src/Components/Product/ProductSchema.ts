@@ -5,8 +5,7 @@ import {
     hingeArr,
     MaybeUndefined,
     ProductOptionsType,
-    ProductType,
-    sizeLimitsType
+    ProductType
 } from "../../helpers/productTypes";
 import {AnyObject, ObjectSchema, TestContext} from "yup";
 import {
@@ -16,10 +15,11 @@ import {
     testMinMaxCustomLimit
 } from "../../helpers/helpers";
 import {BorderType} from "./ProductLED";
+import {ProductDimensionLimits} from "../../api/sizes";
 
 export const alignmentOptions = ['Center', 'From Face', 'From Back'] as const;
 
-export function getProductSchema(product: ProductType, sizeLimit: sizeLimitsType): ObjectSchema<any> {
+export function getProductSchema(product: ProductType, sizeLimit: ProductDimensionLimits): ObjectSchema<any> {
     const {isAngle, product_type, middleSectionDefault, isBlind, hasCornerSideWidth} = product
     const blindDoorMinMax = settings.blindDoor;
 
@@ -27,11 +27,11 @@ export function getProductSchema(product: ProductType, sizeLimit: sizeLimitsType
         if (!val) return false;
         const numberVal = NumericQuantityRounded(val);
         if (isNaN(numberVal)) return context.createError({message: `Type error. Example: 12 3/8`});
-        const limit = sizeLimit[dimension]
-        const min = (limit && limit[0]) ? limit[0] : 1;
-        const max = (limit && limit[1]) ? limit[1] : 999;
-        if (numberVal < min) return context.createError({message: `Minimum ${min} inches`})
-        if (numberVal > max) return context.createError({message: `Maximum ${max} inches`})
+        // const limit = sizeLimit[dimension]
+        // const min = (limit && limit[0]) ? limit[0] : 1;
+        // const max = (limit && limit[1]) ? limit[1] : 999;
+        // if (numberVal < min) return context.createError({message: `Minimum ${min} inches`})
+        // if (numberVal > max) return context.createError({message: `Maximum ${max} inches`})
         return true;
     }
 

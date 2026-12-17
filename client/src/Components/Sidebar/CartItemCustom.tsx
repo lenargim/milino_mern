@@ -16,11 +16,13 @@ import CartItemPanelAccessories from "./CartItemPanelAccessories";
 import CartItemLED from "./CartItemLED";
 import CartItemShelves from "./CartItemShelves";
 import CartItemDoublePanel from "./CartItemDoublePanel";
-import {CustomPartDoublePanel, getValueByKey} from "../../helpers/Enums";
+import {isNumber} from "../../helpers/helpers";
+import {getEnumNameByIndex} from "../../helpers/EnumsFunctions";
+import {OpenCabinetSidesEnum} from "../../helpers/Enums";
 
 const CartItemCustom: FC<{ product: CartItemFrontType }> = ({product}) => {
     const {subcategory, product_id, custom, width, led, glass} = product;
-
+    const openCabinetSides = custom?.open_cabinet_sides;
     switch (subcategory as CustomTypes) {
         case 'glass-door':
             return <CartItemGlassDoorExtra product={product}/>
@@ -76,6 +78,11 @@ const CartItemCustom: FC<{ product: CartItemFrontType }> = ({product}) => {
                 {custom?.painted_molding &&
                     <div className={s.itemOption}>
                         <span>Quantity: {custom?.painted_molding}</span>
+                    </div>
+                }
+                {isNumber(openCabinetSides) &&
+                    <div className={s.itemOption}>
+                        <span>Exposed/Concealed sides: {getEnumNameByIndex(OpenCabinetSidesEnum, openCabinetSides)}</span>
                     </div>
                 }
             </>

@@ -57,7 +57,7 @@ const ProductLayout: FC<CabinetFormType> = ({
         hasCornerSideWidth
     } = product;
 
-    const {productPriceData, tablePriceData, widthRange, heightRange, depthRange, materialData} = productData
+    const {productPriceData, tablePriceData, widthRange, heightRange, depthRange, materialData, sizeLimit} = productData;
     const {cartId} = useParams();
     const buttonText = !cartId ? 'Add to cart' : 'Update Product'
 
@@ -93,7 +93,7 @@ const ProductLayout: FC<CabinetFormType> = ({
                         {widthRangeWithCustom.map((w, index) => <ProductRadioInputCustom key={index}
                                                                                          name={'width'}
                                                                                          value={w}/>)}
-                        {!width && <ProductInputCustom name="custom_width_string"/>}
+                        {!width && <ProductInputCustom name="custom_width_string" size_limit={sizeLimit.width}/>}
                     </div>
                 </div> : null}
             {showBlindWidthBlock ?
@@ -115,7 +115,7 @@ const ProductLayout: FC<CabinetFormType> = ({
                     {heightRangeWithCustom.map((w, index) => <ProductRadioInputCustom key={index}
                                                                                       name={'height'}
                                                                                       value={w}/>)}
-                    {!height && <ProductInputCustom name="custom_height_string"/>}
+                    {!height && <ProductInputCustom name="custom_height_string" size_limit={sizeLimit.height}/>}
                 </div>
             </div>
             <div className={s.divider}>
@@ -126,7 +126,7 @@ const ProductLayout: FC<CabinetFormType> = ({
                             {depthRangeWithCustom.map((w, index) => <ProductRadioInputCustom key={index}
                                                                                              name={'depth'}
                                                                                              value={w}/>)}
-                            {!depth && <ProductInputCustom name="custom_depth_string"/>}
+                            {!depth && <ProductInputCustom name="custom_depth_string" size_limit={sizeLimit.depth}/>}
                         </div>
                     </div>
                     : null}

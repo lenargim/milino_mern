@@ -5466,27 +5466,5 @@ export const MaterialsAPI = {
             "value": "Champagne Gola",
             "img": "Gola Champagne.jpg"
         }
-    ],
-    rod: [
-        {
-            "value": "Oval Chrome (Default)",
-            "img": "Oval Chrome (Default).jpg"
-        },
-        {
-            "value": "Matte Black",
-            "img": "Matte Black.jpg"
-        },
-        {
-            "value": "Satin Brass",
-            "img": "Matte Brass.jpg"
-        },
-        {
-            "value": "Satin Chrome",
-            "img": "Matte Chrome.jpg"
-        },
-        {
-            "value": "Satin Nickel",
-            "img": "Matte Nickel.jpg"
-        }
     ]
 } satisfies MaterialsType;

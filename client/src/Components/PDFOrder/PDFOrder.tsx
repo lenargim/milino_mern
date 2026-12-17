@@ -10,6 +10,7 @@ import PdfTable from "./PDFTable";
 import PdfRoomMaterials from "./PDFRoomMaterials";
 import PDFRoomUserData from "./PDFRoomUserData";
 import {CheckoutFormType} from "../Checkout/CheckoutForm";
+import {RoomMaterialsFormType} from "../../helpers/roomTypes";
 
 export const s = StyleSheet.create({
     page: {
@@ -201,22 +202,35 @@ export const s = StyleSheet.create({
     },
     offset: {
         marginLeft: 7
+    },
+    warning: {
+        display: 'flex',
+        flexDirection: 'column',
+        marginTop: '10px',
+        gap: '2px',
+        fontSize: '14px'
     }
 })
 
-const PDFOrder: FC<{ values: CheckoutFormType, cart: CartItemFrontType[], materialStrings: MaterialStringsType }> = ({
-                                                                                                                     values,
-                                                                                                                     cart,
-                                                                                                                     materialStrings
-                                                                                                                 }) => (
+const PDFOrder: FC<{
+    values: CheckoutFormType,
+    cart: CartItemFrontType[],
+    materialStrings: MaterialStringsType,
+    materials: RoomMaterialsFormType
+}> = ({
+          values,
+          cart,
+          materialStrings,
+          materials
+      }) => (
     <Document language="en">
         <Page orientation="landscape" style={s.page}>
             <Image style={s.logo} src={logo}/>
-            <PDFRoomUserData values={values} />
-            <PdfRoomMaterials materialStrings={materialStrings} />
+            <PDFRoomUserData values={values}/>
+            <PdfRoomMaterials materialStrings={materialStrings}/>
         </Page>
         <Page orientation="landscape" style={s.page}>
-            <PdfTable cart={cart} />
+            <PdfTable cart={cart} materials={materials}/>
             <View style={s.cartTotal}><Text>Total ${getCartTotal(cart)}</Text></View>
         </Page>
     </Document>
