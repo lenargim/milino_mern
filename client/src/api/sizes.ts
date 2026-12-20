@@ -274,7 +274,7 @@ export const getProductLimits = (productId: number): MaybeUndefined<ProductDimen
             return {width: [18, 48], height: [50, 120], depth: [14.5, 48]};
 
         case 415:
-            return {width: [9, 48], height: [50, 60], depth: [10, 48]};
+            return {width: [9, 48], height: [30, 60], depth: [10, 48]};
 
         case 416:
         case 418:
