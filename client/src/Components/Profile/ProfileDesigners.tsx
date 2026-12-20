@@ -6,6 +6,7 @@ import ProfileTableRow from "./ProfileTableRow";
 import {getSortClass} from "./ProfileAdmin";
 import {useAppDispatch, useAppSelector} from "../../helpers/helpers";
 import {AdminUsersRes} from "../../api/apiTypes";
+import {Pagination} from "./ProfilePagination";
 
 const ProfileDesigners: FC = () => {
     const dispatch = useAppDispatch();
@@ -14,7 +15,7 @@ const ProfileDesigners: FC = () => {
         users,
         sort,
         page,
-        hasNextPage,
+        resultsPerPage,
         totalUsersCount
     } = useAppSelector<AdminUsersRes>(state => state.admin.designers);
     const user_type = 'designer'
@@ -81,20 +82,16 @@ const ProfileDesigners: FC = () => {
                     {users.map(el => <ProfileTableRow row_user_type={user_type} key={el._id} user={el}/>)}
                 </div>
             </div>
-            <div className={s.navigation}>
-                {page > 1 && <button type="button" title="Prev Page" onClick={() => {
-                    getAdminUsers(sort, page - 1, user_type).then(res => {
-                        if (res) dispatch(setAdminUsers(res));
-                    })
-                }}>&#8249;</button>}
 
-                {hasNextPage && <button type="button" title="Next Page" onClick={() => {
-                    getAdminUsers(sort, page + 1, user_type).then(res => {
+            <Pagination
+                page={page}
+                totalPages={Math.ceil(totalUsersCount / resultsPerPage)}
+                onPageChange={(newPage) => {
+                    getAdminUsers(sort, newPage, user_type).then(res => {
                         if (res) dispatch(setAdminUsers(res));
-                    })
-                }}>&#8250;</button>}
-                {page > 1 && <div>Page: {page}</div>}
-            </div>
+                    });
+                }}
+            />
         </div>
     );
 };

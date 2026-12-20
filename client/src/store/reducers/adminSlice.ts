@@ -1,4 +1,4 @@
-import {createAsyncThunk, createSlice, current,PayloadAction} from '@reduxjs/toolkit';
+import {createAsyncThunk, createSlice,PayloadAction} from '@reduxjs/toolkit';
 import {AdminUsersRes, UserBasicTypesType, UserType} from "../../api/apiTypes";
 import {MaybeNull, MaybeUndefined} from "../../helpers/productTypes";
 import {getUser} from "../../api/apiFunctions";
@@ -13,17 +13,17 @@ export interface AdminStateType {
 const initialState: AdminStateType = {
     designers: {
         users: [],
-        hasNextPage: false,
         page: 1,
         sort: {"createdAt": 1},
-        totalUsersCount: 0
+        totalUsersCount: 0,
+        resultsPerPage: 0
     },
     managers: {
         users: [],
-        hasNextPage: false,
         page: 1,
         sort: {"createdAt": 1},
-        totalUsersCount: 0
+        totalUsersCount: 0,
+        resultsPerPage: 0
     },
     loading: false,
     editable_user: null,

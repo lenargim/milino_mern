@@ -1,11 +1,12 @@
 import React, {FC, useEffect} from 'react';
 import s from "./profile.module.sass";
 import {getAdminUsers} from "../../api/apiFunctions";
-import {setAdminManagers} from "../../store/reducers/adminSlice";
+import {setAdminManagers, setAdminUsers} from "../../store/reducers/adminSlice";
 import ProfileTableRow from "./ProfileTableRow";
 import {getSortClass} from "./ProfileAdmin";
 import {useAppDispatch, useAppSelector} from "../../helpers/helpers";
 import {AdminUsersRes} from "../../api/apiTypes";
+import {Pagination} from "./ProfilePagination";
 
 const ProfileManagers: FC = () => {
     const dispatch = useAppDispatch();
@@ -13,7 +14,7 @@ const ProfileManagers: FC = () => {
         users,
         sort,
         page,
-        hasNextPage,
+        resultsPerPage,
         totalUsersCount
     } = useAppSelector<AdminUsersRes>(state => state.admin.managers);
     const user_type = 'manager'
@@ -78,20 +79,16 @@ const ProfileManagers: FC = () => {
                     {users.map(el => <ProfileTableRow key={el._id} user={el} row_user_type={user_type}/>)}
                 </div>
             </div>
-            <div className={s.navigation}>
-                {page > 1 && <button type="button" title="Prev Page" onClick={() => {
-                    getAdminUsers(sort, page - 1, user_type).then(res => {
-                        if (res) dispatch(setAdminManagers(res));
-                    })
-                }}>&#8249;</button>}
 
-                {hasNextPage && <button type="button" title="Next Page" onClick={() => {
-                    getAdminUsers(sort, page + 1, user_type).then(res => {
+            <Pagination
+                page={page}
+                totalPages={Math.ceil(totalUsersCount / resultsPerPage)}
+                onPageChange={(newPage) => {
+                    getAdminUsers(sort, newPage, user_type).then(res => {
                         if (res) dispatch(setAdminManagers(res));
-                    })
-                }}>&#8250;</button>}
-                {page > 1 && <div>Page: {page}</div>}
-            </div>
+                    });
+                }}
+            />
         </div>
     );
 };

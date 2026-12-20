@@ -6,7 +6,7 @@ import Cart from "../models/Cart.js";
 export const getUsers = async (req, res) => {
     try {
         const sort = req.body.sort;
-        const page = req.body.page;
+        const page = Number(req.body.page);
         const user_type = req.body.user_type;
         let resultsPerPage = 20;
 
@@ -91,6 +91,7 @@ export const getUsers = async (req, res) => {
             sort,
             page,
             totalUsersCount: totalUsersLength,
+            resultsPerPage: resultsPerPage
         })
     } catch (err) {
         console.log(err);

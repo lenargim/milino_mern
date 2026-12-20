@@ -84,10 +84,11 @@ export type OrderTypeAPI = {
 
 export type AdminUsersRes = {
     users: AdminUsersType[],
-    hasNextPage: boolean,
     sort: SortAdminUsers,
     page: number,
-    totalUsersCount: number
+    totalUsersCount: number,
+    resultsPerPage: number
+
 }
 
 export type AdminUsersType = {
